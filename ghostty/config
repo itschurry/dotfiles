@@ -1,5 +1,6 @@
 # Theme / window
 theme = TokyoNight Night
+term = xterm-256color
 
 tab-inherit-working-directory = true
 working-directory = ~/
