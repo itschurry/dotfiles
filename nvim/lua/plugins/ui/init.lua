@@ -49,8 +49,9 @@ M.nvim_tree = once(function()
       },
     },
     filters = {
-      dotfiles = false,
-      custom = { "^\\.git$" },
+      git_ignored = false, 
+      dotfiles = true, 
+      custom = { "^\\.git$" }, 
     },
     diagnostics = {
       enable = true,
