@@ -188,7 +188,7 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 - 들여쓰기: 얇고 낮은 대비의 세로 가이드. 현재 scope의 시작/끝 밑줄은 표시하지 않음.
 - BufferLine 구분선: 얇은 선(`thin`). 탭의 닫기 버튼과 중간/오른쪽 클릭 지원, 수정된 파일은 저장 확인.
 - 로딩 정책:
-  - 빈 시작: `TokyoNight Night`, Alpha 대시보드를 먼저 띄운 뒤 LSP/자동완성/UI 부가 설정을 지연 로드한다.
+  - 파일 없이 시작하면 Alpha가 초기 빈 버퍼를 대시보드로 재사용합니다. 탐색기에서 첫 파일을 열면 버퍼 목록에 빈 `[No Name]` 항목이 남지 않습니다. 테마는 `TokyoNight Night`이며 LSP와 자동 완성, 추가 UI 설정은 지연 로드합니다.
   - 파일 시작: 테마를 먼저 적용하고 LSP/자동완성/Markdown은 즉시 로드, UI/탐색/indent는 지연 로드한다.
 - 플러그인 배치: 자동 로드가 필요한 최소 플러그인만 `start`에 두고, 테마/LSP/완성/UI/탐색 플러그인은 `opt`에 둔 뒤 설정 파일에서 `packadd`로 로드한다.
 - Lua Treesitter parser: Neovim 번들 parser를 우선 사용한다. `nvim-treesitter` 안의 오래된 prebuilt parser가 런타임 query와 충돌하는 걸 막기 위해서다.

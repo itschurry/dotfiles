@@ -74,9 +74,4 @@ function M.setup()
   alpha.setup(dashboard.config)
 end
 
-function M.open()
-  M.setup()
-  vim.cmd("Alpha")
-end
-
 return M

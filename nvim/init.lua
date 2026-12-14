@@ -58,7 +58,7 @@ else
     if vim.fn.isdirectory(mason_start_path) ~= 0 or vim.fn.isdirectory(mason_opt_path) ~= 0 then
       setup_theme()
       if is_empty_start() then
-        require("plugins.ui.alpha").open()
+        require("plugins.ui.alpha").setup()
 
         vim.defer_fn(function()
           setup_editing_plugins()
