@@ -9,6 +9,7 @@ require("which-key").add {
   { "<leader>b", group = "Buffers" },
   { "<leader>c", group = "Code / Build" },
   { "<leader>f", group = "Find" },
+  { "<leader>g", group = "Git" },
   { "<leader>r", group = "REST / Rsync" },
 }
 
@@ -189,7 +190,8 @@ end)
 M.indent()
 
 vim.cmd("packadd gitsigns.nvim")
-require("gitsigns").setup {
+local gitsigns = require("gitsigns")
+gitsigns.setup {
   signs = {
     add = { text = "│" },
     change = { text = "│" },
@@ -200,8 +202,17 @@ require("gitsigns").setup {
   current_line_blame = false,
 }
 vim.keymap.set("n", "<leader>gp", function()
-  require("gitsigns").preview_hunk()
+  gitsigns.preview_hunk()
 end, { silent = true, desc = "Preview Git changes" })
+vim.keymap.set("n", "<leader>gd", function()
+  gitsigns.diffthis(nil, { unified = true })
+end, { silent = true, desc = "현재 파일 Git 변경 내용 표시 전환" })
+vim.keymap.set("n", "]g", function()
+  gitsigns.nav_hunk("next")
+end, { silent = true, desc = "다음 Git 변경 위치" })
+vim.keymap.set("n", "[g", function()
+  gitsigns.nav_hunk("prev")
+end, { silent = true, desc = "이전 Git 변경 위치" })
 
 M.ui_effects = once(function()
   vim.cmd("packadd nui.nvim")

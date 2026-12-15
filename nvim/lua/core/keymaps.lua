@@ -3,7 +3,7 @@ vim.g.mapleader = ","
 vim.g.tmux_navigator_no_mappings = 1
 
 -- 일반
-map("n", "<leader>nh", ":nohlsearch<CR>", { silent = true, desc = "Clear search highlight" })
+map("n", "<leader><Space>", "<cmd>nohlsearch<CR>", { silent = true, desc = "검색 강조 해제" })
 map("n", "<leader>N", function()
   vim.wo.number = not vim.wo.number
   vim.wo.relativenumber = vim.wo.number
@@ -14,6 +14,33 @@ map("n", "<leader>u", ":redo<CR>", { silent = true, desc = "Redo" })
 map({ "n", "v" }, "<leader>y", '"+y', { silent = true })
 map("n", "<leader>P", '"+p', { silent = true })
 
+local function copy_file_path(with_line)
+  local path = vim.api.nvim_buf_get_name(0)
+  if vim.bo.buftype ~= "" or path == "" then
+    vim.notify("현재 버퍼에 복사할 파일 경로가 없습니다.", vim.log.levels.WARN)
+    return
+  end
+  if with_line then
+    path = path .. ":" .. vim.fn.line(".")
+  else
+    local base, prefix = vim.fn.getcwd(), ""
+    local relative = vim.fs.relpath(base, path)
+    while not relative do
+      local parent = vim.fs.dirname(base)
+      if parent == base then
+        vim.notify("현재 작업 디렉터리에서 상대 경로를 구할 수 없습니다.", vim.log.levels.WARN)
+        return
+      end
+      base, prefix = parent, prefix .. "../"
+      relative = vim.fs.relpath(base, path)
+    end
+    path = prefix .. relative
+  end
+  vim.fn.setreg("+", path, "v")
+end
+
+map("n", "<leader>cp", function() copy_file_path(false) end, { desc = "현재 파일 상대 경로 복사" })
+map("n", "<leader>cP", function() copy_file_path(true) end, { desc = "현재 파일 절대 경로와 줄 번호 복사" })
 
 -- 진단 표시
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostics under cursor" })

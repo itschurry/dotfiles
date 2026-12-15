@@ -10,10 +10,11 @@ function M.setup()
 
   local telescope = require("telescope")
   local actions = require("telescope.actions")
+  -- 파일·본문 검색에서만 제외하고 버퍼, LSP, Git 목록은 그대로 표시합니다.
+  local exclude = "!**/{.git,node_modules,build,install,log,.venv}/**"
 
   telescope.setup({
     defaults = {
-      file_ignore_patterns = { "^node_modules/", "/node_modules/", "^%.git/", "/%.git/", "^build/", "/build/", "^install/", "/install/", "^log/", "/log/", "^%.venv/", "/%.venv/" },
       sorting_strategy = "ascending",
       layout_strategy = "flex",
       layout_config = {
@@ -34,9 +35,9 @@ function M.setup()
       },
     },
     pickers = {
-      find_files = { hidden = true },
-      live_grep = { additional_args = { "--hidden", "--glob", "!.git/*" } },
-      grep_string = { additional_args = { "--hidden", "--glob", "!.git/*" } },
+      find_files = { find_command = { "rg", "--files", "--color", "never", "--hidden", "--glob", exclude } },
+      live_grep = { additional_args = { "--hidden", "--glob", exclude } },
+      grep_string = { additional_args = { "--hidden", "--glob", exclude } },
       buffers = { sort_mru = true },
     },
   })
@@ -53,17 +54,14 @@ map("n", "<leader>ff", function() builtin("find_files") end, { silent = true, de
 map("n", "<leader>fF", function() builtin("git_files") end, { silent = true, desc = "Find Git files" })
 map("n", "<leader>fg", function() builtin("live_grep") end, { silent = true, desc = "Search project text" })
 map("n", "<leader>fw", function() builtin("grep_string") end, { silent = true, desc = "Search word under cursor" })
-map("n", "<leader>fb", function() builtin("buffers") end, { silent = true, desc = "Find open buffers" })
+map("n", "<leader>bw", function() builtin("buffers") end, { silent = true, desc = "열린 버퍼 검색" })
 map("n", "<leader>fh", function() builtin("help_tags") end, { silent = true, desc = "Search Neovim help" })
 map("n", "<leader>fo", function() builtin("oldfiles") end, { silent = true, desc = "Recent files" })
 map("n", "<leader>fs", function() builtin("lsp_document_symbols") end, { silent = true, desc = "Document symbols" })
+map("n", "<leader>fS", function() builtin("lsp_dynamic_workspace_symbols") end, { silent = true, desc = "작업 공간 심볼 검색" })
 map("n", "<leader>fr", function() builtin("lsp_references") end, { silent = true, desc = "Find references" })
--- vim.api.nvim_set_keymap('n', '<leader>ff', '<Cmd>Telescope find_files<CR>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fg', '<Cmd>Telescope live_grep<CR>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fb', '<Cmd>Telescope buffers<CR>', { noremap = true, silent = true })
--- vim.api.nvim_set_keymap('n', '<leader>fh', '<Cmd>Telescope help_tags<CR>', { noremap = true, silent = true })
-
-
+map("n", "<leader>fR", function() builtin("resume") end, { silent = true, desc = "직전 검색 다시 열기" })
+map("n", "<leader>gs", function() builtin("git_status") end, { silent = true, desc = "Git 변경 파일 목록" })
 map("n", "<leader>fk", function() builtin("keymaps") end, { desc = "Search all keymaps", silent = true })
 map("n", "<leader>f/", function() builtin("current_buffer_fuzzy_find") end, { desc = "Search current buffer", silent = true })
 

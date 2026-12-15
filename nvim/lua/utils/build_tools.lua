@@ -1,90 +1,72 @@
--- ~/.config/nvim/lua/utils/build_tools.lua
--- local term = require("utils.terminal")
-
-vim.g.build_tool = vim.g.build_tool or "catkin"            -- 필요할 때 "colcon" 으로 토글
-assert(vim.g.build_tool == "catkin" or vim.g.build_tool == "colcon", "build_tool must be catkin or colcon")
-
-----------------------------------------------------------------------
--- 명령 문자열 빌더 (패키지 선택 지원)
-----------------------------------------------------------------------
-local function build_cmd(pkg)
-  if vim.g.build_tool == "catkin" then
-    local base = "source /opt/ros/noetic/setup.bash && catkin config --install"
-    local build = "catkin build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Release -j4"
-    if pkg then build = build .. " " .. pkg end
-    local post = "python3 /home/rdv/catkin_ws/merge_compile_commands.py"
-    return ("bash -c '%s && %s && %s'"):format(base, build, post)
-  else
-    local base = "source /opt/ros/humble/setup.bash"
-    local build = "colcon build --parallel-workers 4 --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Release"
-    if pkg then build = build .. " --packages-select " .. pkg end
-    return ("bash -c '%s && %s'"):format(base, build)
-  end
-end
-
-local function clean_cmd(pkg)
-  if vim.g.build_tool == "catkin" then
-    return pkg and ("catkin clean --yes " .. pkg) or "catkin clean --yes"
-  else -- colcon
-    if pkg then
-      -- colcon clean은 직접 지원하지 않으므로 수동 삭제 방식
-      return ("rm -rf build/%s install/%s log"):format(pkg, pkg)
+-- 빌드 환경 선택과 결과 경로 관리는 프로젝트의 deploy-kit 스크립트에 맡깁니다.
+local function run(root, args, label)
+  local function on_exit(result)
+    local output = result.stdout .. "\n" .. result.stderr
+    vim.fn.setqflist({}, " ", {
+      title = label,
+      lines = vim.split(output, "\n", { trimempty = true }),
+    })
+    if result.code == 0 and result.signal == 0 then
+      vim.cmd("cclose")
+      vim.notify(label .. " 작업을 완료했습니다.")
     else
-      return "rm -rf build install log"
+      vim.cmd("copen")
+      vim.notify(("%s 작업에 실패했습니다. 종료 코드 %d, 신호 %d"):format(label, result.code, result.signal), vim.log.levels.ERROR)
     end
   end
+
+  vim.system(args, {
+    cwd = root,
+    env = { DK_PROJECT_ROOT = root, BUILD_ENV = "auto", CLEAN_EXTRA = "" },
+    text = true,
+  }, vim.schedule_wrap(on_exit))
+  vim.notify(label .. " 작업을 시작했습니다.")
 end
 
-local function run_quickfix_job(cmd, label)
-  local lines = {}
-
-  vim.fn.jobstart(cmd, {
-    stdout_buffered = true,
-    stderr_buffered = true,
-    on_stdout = function(_, data)
-      vim.list_extend(lines, vim.tbl_filter(function(line) return line ~= "" end, data))
-    end,
-    on_stderr = function(_, data)
-      vim.list_extend(lines, vim.tbl_filter(function(line) return line ~= "" end, data))
-    end,
-    on_exit = function(_, code)
-      vim.fn.setqflist({}, "r", {
-        title = label,
-        lines = lines,
-      })
-      if code == 0 then
-        vim.cmd("cclose")
-        vim.notify(label .. " succeeded", vim.log.levels.INFO)
-      else
-        vim.cmd("copen")
-        vim.notify(label .. " failed", vim.log.levels.ERROR)
-      end
-    end,
-  })
-end
-----------------------------------------------------------------------
--- 공통 프롬프트 → 확인 → 실행 함수
-----------------------------------------------------------------------
-local function confirm_and_run(kind)   -- kind = "build" | "clean"
-  local label = (kind == "build") and "Build" or "Clean"
-  local pkg = vim.fn.input(label .. " package (empty=all): ")
-  local cmd = (kind == "build") and build_cmd(pkg ~= "" and pkg or nil)
-                             or  clean_cmd(pkg ~= "" and pkg or nil)
-
-  local ok = vim.fn.input(label .. " " .. (pkg ~= "" and pkg or "all") .. " ? (Y/n): ")
-  if ok == "" or ok:lower() == "y" then
-    vim.notify(label .. " started: " .. cmd, vim.log.levels.INFO)
-    run_quickfix_job(cmd, label)
-  else
-    vim.notify(label .. " canceled", vim.log.levels.INFO)
+local function project_command(action)
+  local root = vim.fs.root(0, "deploy.env")
+  if not root or vim.fn.filereadable(root .. "/scripts/deploy-kit/lib/common.sh") == 0 then
+    vim.notify("프로젝트의 deploy.env 또는 scripts/deploy-kit/lib/common.sh를 찾을 수 없습니다.", vim.log.levels.ERROR)
+    return
   end
+  local script = root .. "/scripts/" .. action .. ".sh"
+  if vim.fn.executable(script) == 0 then
+    vim.notify("스크립트를 실행할 수 없습니다. " .. script, vim.log.levels.ERROR)
+    return
+  end
+
+  local clean = action == "clean"
+  local task = clean and "정리" or "빌드"
+  local targets = { "amd64/debug", "amd64/release", "arm64/debug", "arm64/release" }
+  vim.ui.select(targets, { prompt = root .. " · " .. task .. " 대상 선택" }, function(target)
+    if not target then return end
+    local arch, profile = target:match("^([^/]+)/([^/]+)$")
+    local args = { script }
+    if not clean then table.insert(args, "build") end
+    vim.list_extend(args, { profile, arch })
+
+    if clean then
+      local message = ("%s\n다음 경로와 deploy.env의 CLEAN_EXTRA 항목을 삭제하시겠습니까?\nbuild/%s\ninstall/%s\nlog/%s")
+        :format(root, target, target, target)
+      if vim.fn.confirm(message, "삭제(&D)\n취소(&C)", 2) ~= 1 then return end
+    elseif vim.fn.filereadable(root .. "/scripts/lib/colcon.sh") == 1 then
+      local pkg = vim.fn.input({
+        prompt = "패키지 이름을 입력하십시오. 비워 두면 전체를 빌드합니다. ",
+        cancelreturn = "<취소>",
+      })
+      if pkg == "<취소>" then return end
+      if pkg ~= "" then
+        if not pkg:match("^[%w_][%w_.-]*$") then
+          vim.notify("패키지 이름이 올바르지 않습니다.", vim.log.levels.ERROR)
+          return
+        end
+        vim.list_extend(args, { "--packages-select", pkg })
+      end
+    end
+
+    run(root, args, vim.fs.basename(root) .. " " .. target .. " " .. task)
+  end)
 end
 
-----------------------------------------------------------------------
--- 키매핑: <leader>cb / <leader>cc
-----------------------------------------------------------------------
-vim.keymap.set("n", "<leader>cb", function() confirm_and_run("build") end,
-  { desc = "[catkin/colcon] Build (prompt)", silent = true })
-
-vim.keymap.set("n", "<leader>cl", function() confirm_and_run("clean") end,
-  { desc = "[catkin/colcon] Clean (prompt)", silent = true })
+vim.keymap.set("n", "<leader>cb", function() project_command("build") end, { desc = "프로젝트 빌드" })
+vim.keymap.set("n", "<leader>cl", function() project_command("clean") end, { desc = "빌드 결과 정리" })

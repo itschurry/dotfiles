@@ -1,108 +1,67 @@
 # tmux
 
-## 목적
+프로젝트별 세션과 창을 관리하고, Neovim 분할 창과 tmux pane 사이를 같은 키로 이동합니다.
 
-개발용 tmux 설정. Ghostty 같은 가벼운 터미널에서 tmux를 주 작업 UI로 쓰기 좋게 status line과 pane/window 키 바인딩을 관리한다.
+## 설치와 실행
 
-## 설치
+tmux 3.4 기준입니다. `tmux/tmux.conf`는 설정 파일이고 플러그인은 `~/.tmux/plugins`에 설치합니다.
+처음 설치할 때 다음 명령을 실행하십시오.
 
 ```bash
 ln -sfn ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-```
-
-## 실행
-
-```bash
 tmux
 ```
 
-설정 리로드:
+tmux 안에서 `Ctrl+b`를 눌렀다 놓고 `Shift+i`를 눌러 플러그인을 설치하십시오.
+LazyGit 팝업에는 `lazygit`, URL 선택에는 `fzf`가 필요합니다.
 
-```text
-prefix + r
-```
+설정을 바꾼 뒤에는 `Ctrl+b` → `r`로 다시 불러오십시오.
+포커스 전달 설정을 변경했다면 기존 클라이언트는 분리한 뒤 다시 연결하십시오.
+스크롤 기록 50,000줄은 새로 만든 창부터 적용됩니다.
 
-플러그인 설치:
+## 주요 단축키
 
-```text
-prefix + I
-```
+아래 표는 `Ctrl+b`를 눌렀다 놓은 다음 입력하는 키입니다.
 
-## 디렉터리 구조
+| 키 | 동작 |
+| --- | --- |
+| `c` | 현재 pane 경로에서 새 창 생성 |
+| `v` / `s` | 현재 경로에서 좌우 / 상하 분할 |
+| `z` / `x` | 이전 / 다음 창 |
+| `Tab` | 직전 창 |
+| `w` | 세션과 창 목록 |
+| `h/j/k/l` | 왼쪽 / 아래 / 위 / 오른쪽 pane |
+| `Ctrl+h/j/k/l` | pane 크기 조절 |
+| `Z` | 현재 pane 확대 전환 |
+| `p` | pane 번호 표시 및 선택 |
+| `q` | 현재 pane 종료 확인. `y`로 종료, Enter로 취소 |
+| `g` | 현재 경로에서 LazyGit 팝업 열기. LazyGit을 종료하면 원래 화면으로 복귀 |
+| `u` | 현재 화면에서 URL을 찾아 선택 |
+| `[` / `]` | 복사 모드 진입 / tmux 버퍼 붙여넣기 |
+| `y` / `Y` | 커서가 있는 줄 전체 / 현재 pane 경로 복사 |
+| `d` | 세션 분리 |
+| `Ctrl+s` / `Ctrl+r` | 세션 상태 저장 / 복원 |
+| `r` | 설정 다시 불러오기 |
 
-```text
-tmux/
-├── README.md
-└── tmux.conf
-```
+`Alt+h/j/k/l`은 접두 키 없이 Neovim 일반 모드의 분할 창과 tmux pane 사이를 이동합니다.
+Ghostty 자체 분할 이동은 `Alt+g`를 누른 뒤 `h/j/k/l`을 누르십시오.
+`Ctrl+h/j/k/l`과 `Ctrl+\\`은 접두 키 없이 누르면 실행 중인 프로그램에 전달됩니다.
 
-## 주요 옵션
+## 클립보드
 
-- prefix: `C-a`
-- 터미널: `tmux-256color`
-- 마우스: 켜짐
-- window index: `0`부터 시작
-- pane index: `0`부터 시작
-- status line: 하단, session/path/window/git/battery/time/prefix/copy-mode 표시
-- copy mode: vi key
-- 테마 플러그인: 없음
-- 색상: 기본 배경, 낮은 대비 status line, 초록색 active window
-- pane 구분선: 단일 선, 낮은 대비 색상
+복사 모드에서 Space로 선택을 시작하고 이동한 뒤 `y`를 누르십시오.
+tmux가 마우스 입력을 받는 상태에서는 드래그를 마칠 때도 원문을 복사합니다.
+`Ctrl+b` → `y`로 줄을 복사할 때는 셸 프롬프트도 포함될 수 있습니다.
 
-## Status line
+`set-clipboard on`과 OSC 52를 사용합니다. SSH 접속에 사용하는 터미널에서 클립보드 쓰기를 허용하십시오.
+로컬에서 새로 복사한 내용을 원격 Neovim에 넣을 때는 입력 모드에서 Ghostty의 붙여넣기 키를 사용하십시오.
+tmux 3.4의 OSC 52 읽기는 tmux의 최근 복사 버퍼를 반환합니다.
 
-왼쪽:
+## 세션과 상태 표시줄
 
-```text
-session PREFIX COPY cwd
-```
-
-오른쪽:
-
-```text
-git-branch battery time date
-```
-
-- `PREFIX`: prefix 입력 중일 때만 표시
-- `COPY`: copy mode일 때만 표시
-- `git-branch`: 현재 pane 경로 기준 Git branch
-- `battery`: macOS `pmset` 기준 배터리 퍼센트
-
-## 키 바인딩
-
-- Neovim도 같은 suffix를 쓴다. tmux는 `prefix`, Neovim은 `,`만 다르다.
-- `prefix + r`: 설정 리로드
-- `prefix + p`: 현재 pane 종료
-- `prefix + x`: 다음 window
-- `prefix + z`: 이전 window
-- `prefix + v`: 좌우 split
-- `prefix + s`: 상하 split
-- `prefix + h/j/k/l`: pane 이동
-- `prefix + C-h/C-j/C-k/C-l`: pane 크기 조절
-- `prefix + u`: 화면의 URL을 fzf로 선택해서 열기
-- `M-h/M-j/M-k/M-l`: Neovim split과 tmux pane 사이 이동
-- `C-h/C-j/C-k/C-l`: 셸/터미널 기본 동작
-- `C-\`: tmux pane 이동에 쓰지 않고 foreground process에 그대로 전달
-
-## 플러그인
-
-- `tmux-plugins/tpm`
-- `tmux-plugins/tmux-resurrect`
-- `tmux-plugins/tmux-continuum`
-- `tmux-plugins/tmux-yank`
-- `christoomey/vim-tmux-navigator`
-- `tmux-plugins/tmux-copycat`
-- `wfxr/tmux-fzf-url`
-
-`tmux-yank`의 copy binding은 `xclip`을 사용한다.
-
-```bash
-sudo apt install xclip
-```
-
-`tmux-fzf-url`은 `fzf`를 사용한다.
-
-```bash
-sudo apt install fzf
-```
+- `tmux-continuum`은 상태 표시줄이 갱신되는 동안 15분 간격으로 세션을 저장하고 tmux 서버가 새로 시작될 때 복원합니다.
+- `tmux-resurrect`는 기본 복원 프로그램에 LazyGit을 추가합니다. Neovim의 미저장 변경이나 열린 버퍼 구성을 저장하는 기능은 포함하지 않습니다.
+- `focus-events on`으로 포커스 변화를 전달합니다. Neovim은 복귀 시 `checktime`으로 외부 변경을 확인합니다.
+- 상태 표시줄에는 호스트, 세션, 작업 폴더, 창, 접두 키 및 복사 모드 상태, 시각과 날짜를 표시합니다. 배터리 잔량은 macOS에서만 표시합니다. Git 정보는 Starship과 Neovim에서 확인하십시오.
+- 플러그인은 TPM, tmux-resurrect, tmux-continuum, vim-tmux-navigator, tmux-copycat, tmux-fzf-url입니다.

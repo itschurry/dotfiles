@@ -6,8 +6,8 @@ conform.setup({
   formatters_by_ft = {
     lua = { "stylua" },
     python = { "ruff_format" },
-    c = { "clang_format" },
-    cpp = { "clang_format" },
+    c = { "clang-format" },
+    cpp = { "clang-format" },
     cmake = { "cmake_format" },
     json = { "jq" },
     yaml = { "yamlfmt" },
@@ -18,6 +18,6 @@ conform.setup({
   },
 })
 
-vim.keymap.set("n", "<leader>F", function()
+vim.keymap.set("n", "<leader>cf", function()
   conform.format({ async = true, lsp_format = "never" })
-end, { silent = true, desc = "Format current buffer" })
+end, { silent = true, desc = "현재 버퍼 포맷" })
