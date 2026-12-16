@@ -12,6 +12,7 @@ Neovim용 Lua 설정입니다. 플러그인은 `site/pack/plugins/start`, `site/
 - `,ff` 파일 찾기, `,fg` 프로젝트 문자열 검색, `,f/` 현재 파일 검색, `,fo` 최근 파일, `,fR` 직전 검색 복원
 - `,cp`는 상대 경로를, `,cP`는 절대 경로와 줄 번호를 복사합니다. `,cf`는 현재 버퍼를 포맷합니다.
 - `,gs`로 Git 변경 파일을 열고 `[g` / `]g`로 이전 / 다음 변경 위치로 이동하십시오. `,gd`로 현재 파일의 변경 내용을 표시하거나 숨깁니다.
+- `,gg`로 LazyGit을, `,gG`로 LazyDocker를 엽니다. 마지막 `G`는 `Shift+g`입니다.
 - Normal의 `Ctrl+p`: 파일 빠르게 열기. `,fw`: 커서 아래 단어를 프로젝트에서 검색.
 - `Ctrl+s` / `,w`: 저장, `,q`: 현재 창 닫기, `,d`: 현재 버퍼 닫기. 수정한 파일을 닫을 때는 저장 여부 확인.
 - `,d`와 BufferLine의 닫기는 편집 창과 탐색기 폭을 유지합니다. 마지막 파일을 닫으면 빈 편집 버퍼가 남습니다. 미저장 변경이 있으면 저장, 버리기, 취소 중 선택하십시오.
@@ -89,6 +90,7 @@ nvim
 `blink.cmp`는 v1 태그의 prebuilt fuzzy matcher를 받기 때문에 `git`, `curl`이 필요합니다.
 Rust matcher를 명시적으로 사용하며 바이너리가 준비되지 않으면 오류를 표시합니다.
 프로젝트 문자열 검색은 `rg` (`ripgrep`)가 필요합니다.
+LazyGit과 LazyDocker 팝업은 Neovim 내장 터미널을 사용합니다. 사용할 프로그램의 실행 파일(`lazygit`, `lazydocker`)을 `PATH`에 추가하십시오. LazyDocker는 Docker 데몬에 접근할 수 있어야 합니다.
 Treesitter parser 설치는 `tree-sitter` CLI와 C 컴파일러가 필요합니다.
 `rest.nvim`은 `curl`과 LuaRocks 의존성(`mimetypes`, `xml2lua`)이 필요합니다.
 이 설정은 Neovim 데이터 경로 아래 `rocks` 트리를 Lua module path로 추가합니다.
@@ -331,14 +333,18 @@ Leader 키는 `,`입니다.
 | Normal | `[d` / `]d` | 이전/다음 진단 (Neovim 기본 키) |
 | Normal | `<leader>cf` | 현재 버퍼 포맷 |
 
-### Git
+### Git과 Docker
 
 | 키 | 동작 |
 | --- | --- |
+| `,gg` | 현재 파일이 속한 Git 저장소에서 LazyGit 열기 |
+| `,gG` | Neovim 작업 디렉터리(`:pwd`)에서 LazyDocker 열기 |
 | `[g` / `]g` | 스테이징 전의 이전 / 다음 변경 위치로 이동 |
 | `,gp` | 현재 변경 미리보기 |
 | `,gd` | 현재 파일과 Git 인덱스의 차이 표시 전환 |
 | `,gs` | 변경 파일 목록 열기. Enter로 파일 열기, Tab으로 스테이징 전환 |
+
+두 앱은 tmux 없이도 화면 너비와 높이의 90% 크기로 열립니다. `Esc`는 앱에 전달합니다. 정상 종료하면 편집 화면으로 돌아가고 오류로 종료하면 출력을 확인할 수 있도록 팝업을 유지합니다. LazyGit 종료 시 `:checktime`으로 외부 파일 변경을 확인합니다.
 
 ### 주석/폴딩
 
@@ -393,7 +399,7 @@ Leader 키는 `,`입니다.
 | Normal | `<leader>cl` | 선택한 대상의 빌드 결과 정리 (기본 취소) |
 | Normal | `<leader>ru` | rsync 업로드 |
 | Normal | `<leader>rd` | rsync 다운로드 |
-| Terminal | `<Esc>` | popup terminal 닫기 |
+| Terminal | `<Esc>` | rsync 또는 `:PlugUpdate` 팝업 닫기 |
 
 ### Flutter
 
@@ -443,6 +449,8 @@ Leader 키는 `,`입니다.
 | `:Rest last` | 마지막 REST 요청 재실행 |
 | `:Rest env select` | REST env 파일 선택 |
 | `:UiEffectsEnable` | `noice.nvim`, `nvim-notify` UI 효과 재활성화 |
+| `:LazyGit` | 현재 저장소에서 LazyGit 열기 |
+| `:LazyDocker` | 현재 작업 디렉터리에서 LazyDocker 열기 |
 | `:RsyncUp [path]` | 로컬에서 원격으로 rsync |
 | `:RsyncDown [path]` | 원격에서 로컬로 rsync |
 
