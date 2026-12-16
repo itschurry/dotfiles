@@ -9,8 +9,9 @@ require("which-key").add {
   { "<leader>b", group = "Buffers" },
   { "<leader>c", group = "Code / Build" },
   { "<leader>f", group = "Find" },
-  { "<leader>g", group = "Git / Docker" },
+  { "<leader>g", group = "Git" },
   { "<leader>r", group = "REST / Rsync" },
+  { "gl", group = "LazyGit / LazyDocker" },
 }
 
 local function once(fn)

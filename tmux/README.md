@@ -40,11 +40,12 @@ LazyDocker에는 Docker 데몬에 대한 접근 권한이 필요합니다. URL �
 | `p` | pane 번호 표시 및 선택 |
 | `q` | 현재 pane 종료 확인. `y`로 종료, Enter로 취소 |
 | `g` | 현재 pane 경로에서 LazyGit 팝업 열기 |
-| `G` | 현재 pane 경로에서 LazyDocker 팝업 열기 |
+| `D` (`Shift+d`) | 현재 pane 경로에서 LazyDocker 팝업 열기 |
 | `u` | 현재 화면에서 URL을 찾아 선택 |
 | `[` / `]` | 복사 모드 진입 / tmux 버퍼 붙여넣기 |
 | `y` / `Y` | 커서가 있는 줄 전체 / 현재 pane 경로 복사 |
 | `d` | 세션 분리 |
+| `Alt+d` | 분리할 클라이언트 선택 화면 열기 |
 | `Ctrl+s` / `Ctrl+r` | 세션 상태 저장 / 복원 |
 | `r` | 설정 다시 불러오기 |
 

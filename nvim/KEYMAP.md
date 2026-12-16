@@ -12,7 +12,7 @@
 | 좌우 분할 · 상하 분할 · tmux까지 이동 | `,v` · `,s` · `Alt+h/j/k/l` |
 | 정의 · 참조 · 이름 변경 · 코드 액션 | `gd` · `gr` · `F2` · `,ca` |
 | 현재 줄 진단 · 전체 진단 · Git 변경 파일 | `,e` · `,E` · `,gs` |
-| LazyGit · LazyDocker | `,gg` · `,gG` |
+| LazyGit · LazyDocker | `glg` · `gld` |
 
 ## 목차
 
@@ -124,12 +124,14 @@ LSP 매핑이 없는 일반 버퍼에서 `gi`는 마지막 입력 위치로 돌�
 
 ### LazyGit과 LazyDocker
 
+일반 모드에서 쉼표 없이 `glg`(Go to LazyGit) 또는 `gld`(Go to LazyDocker)를 입력하십시오. `,l`은 오른쪽 창으로 바로 이동합니다.
+
 | 일반 모드 | 명령어 | 실행 위치 |
 | --- | --- | --- |
-| `,gg` | `:LazyGit` | 현재 파일에서 가장 가까운 Git 저장소의 루트 |
-| `,gG` | `:LazyDocker` | Neovim의 현재 작업 디렉터리(`:pwd`) |
+| `glg` | `:LazyGit` | 현재 파일에서 가장 가까운 Git 저장소의 루트 |
+| `gld` | `:LazyDocker` | Neovim의 현재 작업 디렉터리(`:pwd`) |
 
-마지막 대문자 `G`는 `Shift+g`입니다. [tmux 팝업](../tmux/KEYMAP.md#lazygit과-lazydocker)은 `Ctrl+b` → `g` / `G`로 현재 pane의 작업 폴더에서 엽니다.
+[tmux 팝업](../tmux/KEYMAP.md#lazygit과-lazydocker)은 `Ctrl+b` → `g` / `D`로 현재 pane의 작업 폴더에서 엽니다.
 
 - 이름 없는 버퍼나 특수 버퍼에서는 작업 디렉터리부터 Git 저장소를 찾습니다. 저장소가 없으면 오류를 표시합니다. LazyDocker는 Git 저장소 밖에서도 열 수 있습니다.
 - [팝업 터미널](lua/utils/terminal.lua)은 `Esc`를 앱에 전달합니다. 정상 종료하면 팝업을 닫고 오류로 종료하면 출력을 남깁니다.
