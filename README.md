@@ -124,8 +124,8 @@ wezterm
 | --- | --- | --- | --- |
 | 이전 / 다음 | `Alt+z/x` 탭 | `Ctrl+b` → `z/x` 창 | `,z` / `,x` 버퍼 |
 | 목록 | — | `Ctrl+b` → `w` | `,bw` |
-| LazyGit | — | `Ctrl+b` → `g` | `glg` |
-| LazyDocker | — | `Ctrl+b` → `D` | `gld` |
+| LazyGit | — | `Ctrl+b` → `G` | `,gG` |
+| LazyDocker | — | `Ctrl+b` → `D` | `,gD` |
 | 좌우 / 상하 분할 | `Alt+v/s` | `Ctrl+b` → `v/s` | `,v` / `,s` |
 | 분할 이동 | `Alt+g` → `h/j/k/l` | `Alt+h/j/k/l` | `Alt+h/j/k/l` |
 | 분할 크기 조절 | `Alt+Shift+h/j/k/l` | `Ctrl+b` → `Ctrl+h/j/k/l` | `,` → `Ctrl+h/j/k/l` |

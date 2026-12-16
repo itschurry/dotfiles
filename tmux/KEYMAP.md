@@ -11,7 +11,7 @@
 | 좌우 / 상하 분할 | `Ctrl+b` → `v` / `s` |
 | Neovim과 tmux 사이 이동 | `Alt+h` / `Alt+j` / `Alt+k` / `Alt+l` |
 | 현재 pane 확대 또는 원래 크기로 복귀 | `Ctrl+b` → `Z` |
-| 현재 폴더에서 LazyGit / LazyDocker 열기 | `Ctrl+b` → `g` / `D` |
+| 현재 폴더에서 LazyGit / LazyDocker 열기 | `Ctrl+b` → `G` / `D` |
 | 지난 로그에서 오류 찾기 | `Ctrl+b` → `[` → `?` → `error` → `Enter` → `n` |
 | 범위 복사 후 다른 pane에 붙여넣기 | `Ctrl+b` → `[` → 이동 → `Space` → 이동 → `y` → 대상 pane으로 이동 → `Ctrl+b` → `]` |
 | 세션을 유지하면서 연결만 끊기 | `Ctrl+b` → `d` |
@@ -46,7 +46,7 @@
 | 오른쪽 / 아래에 분할 | `Alt+v` / `Alt+s` | `Ctrl+b` → `v` / `s` | `,v` / `,s` |
 | 해당 도구 안에서 이동 | `Alt+g` → `h/j/k/l` | `Ctrl+b` → `h/j/k/l` | `,h` / `,j` / `,k` / `,l` |
 | 분할 크기 조절 | `Alt+Shift+h/j/k/l` | `Ctrl+b` → `Ctrl+h/j/k/l` | `,` → `Ctrl+h/j/k/l` |
-| LazyGit / LazyDocker | — | `Ctrl+b` → `g` / `D` | `glg` / `gld` |
+| LazyGit / LazyDocker | — | `Ctrl+b` → `G` / `D` | `,gG` / `,gD` |
 | 닫기 | `Alt+q` 터미널 닫기 | `Ctrl+b` → `q` pane 종료 확인 | `,q` 편집 창 닫기 |
 
 - `Ctrl+b` → `Ctrl+b`로 프로그램에 `Ctrl+b`를 한 번 전달합니다. 중첩된 tmux의 접두 키도 이 방식으로 입력하십시오.
@@ -148,7 +148,7 @@
 
 | 키 | 동작 |
 | --- | --- |
-| `g` | LazyGit에서 Git 변경 사항과 커밋 관리 |
+| `G` (`Shift+g`) | LazyGit에서 Git 변경 사항과 커밋 관리 |
 | `D` (`Shift+d`) | LazyDocker에서 Docker 컨테이너와 로그 확인 |
 
 두 [팝업](tmux.conf#L93-L94)은 현재 pane의 작업 폴더에서 화면 너비와 높이의 90%로 열립니다. 프로그램이 정상 종료되면 팝업이 닫히고 오류로 종료되면 화면에 남습니다. 필요한 실행 파일과 Docker 접근 권한은 [설치 안내](README.md#설치와-실행)에서 확인하십시오.

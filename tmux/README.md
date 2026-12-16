@@ -39,7 +39,7 @@ LazyDocker에는 Docker 데몬에 대한 접근 권한이 필요합니다. URL �
 | `Z` | 현재 pane 확대 전환 |
 | `p` | pane 번호 표시 및 선택 |
 | `q` | 현재 pane 종료 확인. `y`로 종료, Enter로 취소 |
-| `g` | 현재 pane 경로에서 LazyGit 팝업 열기 |
+| `G` (`Shift+g`) | 현재 pane 경로에서 LazyGit 팝업 열기 |
 | `D` (`Shift+d`) | 현재 pane 경로에서 LazyDocker 팝업 열기 |
 | `u` | 현재 화면에서 URL을 찾아 선택 |
 | `[` / `]` | 복사 모드 진입 / tmux 버퍼 붙여넣기 |

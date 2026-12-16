@@ -74,7 +74,7 @@ vim.api.nvim_create_user_command("LazyDocker", function()
   run_app("lazydocker", vim.fn.getcwd())
 end, { desc = "현재 작업 디렉터리에서 LazyDocker 열기" })
 
-vim.keymap.set("n", "glg", "<cmd>LazyGit<CR>", { desc = "LazyGit 열기" })
-vim.keymap.set("n", "gld", "<cmd>LazyDocker<CR>", { desc = "LazyDocker 열기" })
+vim.keymap.set("n", "<leader>gG", "<cmd>LazyGit<CR>", { desc = "LazyGit 열기" })
+vim.keymap.set("n", "<leader>gD", "<cmd>LazyDocker<CR>", { desc = "LazyDocker 열기" })
 
 return M
