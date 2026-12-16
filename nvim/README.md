@@ -2,6 +2,8 @@
 
 Neovim용 Lua 설정입니다. 플러그인은 `site/pack/plugins/start`, `site/pack/plugins/opt`에 직접 설치합니다.
 
+[전체 단축키](KEYMAP.md)에서 모드별 키와 플러그인 조작법을 확인하십시오. Neovim에서는 `:view ~/.config/nvim/KEYMAP.md`로 열 수 있습니다.
+
 ## 자주 쓰는 작업 (Leader는 `,`)
 
 - `,?`: 이 설정 안내 열기. `,fk`: 전체 단축키 검색. `,`를 누르고 기다리면 which-key 안내.
