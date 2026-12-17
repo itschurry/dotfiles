@@ -1,5 +1,35 @@
-# Theme / window
-theme = TokyoNight Night
+# 먹색과 옥빛 (nvim/colors/graphite.lua)
+background = #1B1D1D
+foreground = #E6E4DC
+cursor-color = #8ED0C0
+cursor-text = #1B1D1D
+selection-background = #354D48
+selection-foreground = #E6E4DC
+split-divider-color = #43504C
+search-background = #E6BE84
+search-foreground = #1B1D1D
+search-selected-background = #8ED0C0
+search-selected-foreground = #1B1D1D
+
+# ANSI 기본색 / 밝은색
+palette = 0=#1B1D1D
+palette = 1=#F19A92
+palette = 2=#B2CE93
+palette = 3=#E6BE84
+palette = 4=#B2C9DA
+palette = 5=#C8ACCE
+palette = 6=#8ED0C0
+palette = 7=#C0C6C3
+palette = 8=#9DAAA3
+palette = 9=#FFB5AD
+palette = 10=#C9E4AB
+palette = 11=#F7D69F
+palette = 12=#C9E0F0
+palette = 13=#DFC4E4
+palette = 14=#A9E7D8
+palette = 15=#E6E4DC
+
+# Window
 term = xterm-256color
 
 tab-inherit-working-directory = true
