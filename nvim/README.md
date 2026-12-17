@@ -259,6 +259,7 @@ Leader 키는 `,`입니다. [기능별 접두사](KEYMAP.md#기능별-접두사)
 | --- | --- | --- |
 | Normal | `<leader><Space>` | 검색 강조 해제 |
 | Normal | `<leader>N` | 줄 번호/상대 줄 번호 토글 |
+| Normal | `<leader>W` | 현재 창의 자동 줄바꿈 전환 |
 | Normal | `<leader>u` | redo |
 | Normal/Insert/Visual | `<C-s>` | 저장 (Insert 모드는 유지, Visual은 선택 해제) |
 | Visual | `<` / `>` | 들여쓰기 변경 후 선택 유지 |

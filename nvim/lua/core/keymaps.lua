@@ -8,6 +8,7 @@ map("n", "<leader>N", function()
   vim.wo.number = not vim.wo.number
   vim.wo.relativenumber = vim.wo.number
 end, { silent = true, desc = "줄 번호 전환" })
+map("n", "<leader>W", "<cmd>setlocal wrap!<CR>", { silent = true, desc = "자동 줄바꿈 전환" })
 map("n", "<leader>u", ":redo<CR>", { silent = true, desc = "다시 실행" })
 
 -- 클립보드
