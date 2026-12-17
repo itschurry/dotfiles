@@ -19,7 +19,7 @@ vim.keymap.set("n", "<leader>mt", function()
   vim.cmd("RenderMarkdown toggle")
 end, {
   silent = true,
-  desc = "Toggle markdown render",
+  desc = "Markdown 렌더링 전환",
 })
 
 vim.keymap.set("n", "<leader>mp", function()
@@ -27,5 +27,5 @@ vim.keymap.set("n", "<leader>mp", function()
   vim.cmd("RenderMarkdown preview")
 end, {
   silent = true,
-  desc = "Preview markdown render",
+  desc = "Markdown 미리보기",
 })

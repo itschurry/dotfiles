@@ -6,11 +6,15 @@ require("which-key").setup {
   delay = 300,
 }
 require("which-key").add {
-  { "<leader>b", group = "Buffers" },
-  { "<leader>c", group = "Code / Build" },
-  { "<leader>f", group = "Find" },
-  { "<leader>g", group = "Git / Docker" },
-  { "<leader>r", group = "REST / Rsync" },
+  { "<leader>g", group = "이동 · Go to" },
+  { "<leader>f", group = "검색 · Find" },
+  { "<leader>b", group = "버퍼 · Buffer" },
+  { "<leader>c", group = "코드 · Code" },
+  { "<leader>G", group = "Git" },
+  { "<leader>p", group = "프로젝트 · Project" },
+  { "<leader>r", group = "REST" },
+  { "<leader>m", group = "Markdown" },
+  { "<leader>F", group = "Flutter", cond = vim.fn.executable("flutter") == 1 },
 }
 
 local function once(fn)
@@ -83,7 +87,7 @@ end)
 vim.keymap.set("n", "<leader>n", function()
   M.nvim_tree()
   vim.cmd("NvimTreeToggle")
-end, { silent = true, desc = "Toggle file explorer" })
+end, { silent = true, desc = "파일 탐색기 전환" })
 
 M.aerial = once(function()
   vim.cmd("packadd aerial.nvim")
@@ -106,7 +110,7 @@ end)
 vim.keymap.set("n", "<leader>t", function()
   M.aerial()
   vim.cmd("AerialToggle")
-end, { silent = true })
+end, { silent = true, desc = "심볼 탐색기 전환" })
 
 vim.cmd("packadd lualine.nvim")
 require("lualine").setup {
@@ -201,10 +205,10 @@ gitsigns.setup {
   },
   current_line_blame = false,
 }
-vim.keymap.set("n", "<leader>gp", function()
+vim.keymap.set("n", "<leader>Gp", function()
   gitsigns.preview_hunk()
-end, { silent = true, desc = "Preview Git changes" })
-vim.keymap.set("n", "<leader>gd", function()
+end, { silent = true, desc = "현재 Git 변경 구간 미리보기" })
+vim.keymap.set("n", "<leader>Gd", function()
   gitsigns.diffthis(nil, { unified = true })
 end, { silent = true, desc = "현재 파일 Git 변경 내용 표시 전환" })
 vim.keymap.set("n", "]g", function()
@@ -271,9 +275,9 @@ require("zen-mode").setup {
   },
 }
 
-vim.keymap.set("n", "<leader>fn", function()
+vim.keymap.set("n", "<leader>gn", function()
   M.nvim_tree()
   require("nvim-tree.api").tree.find_file({ open = true, focus = true })
-end, { desc = "Reveal current file in explorer", silent = true })
+end, { desc = "탐색기에서 현재 파일로 이동", silent = true })
 
 return M

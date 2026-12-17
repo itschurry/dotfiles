@@ -10,6 +10,7 @@ function M.setup()
 
   local telescope = require("telescope")
   local actions = require("telescope.actions")
+  local quickfix = actions.smart_send_to_qflist + actions.open_qflist
   -- 파일·본문 검색에서만 제외하고 버퍼, LSP, Git 목록은 그대로 표시합니다.
   local exclude = "!**/{.git,node_modules,build,install,log,.venv}/**"
 
@@ -31,6 +32,12 @@ function M.setup()
           ["<C-n>"] = actions.move_selection_next,
           ["<C-p>"] = actions.move_selection_previous,
           ["<Esc>"] = actions.close,
+          ["<C-q>"] = quickfix,
+          ["<M-q>"] = false,
+        },
+        n = {
+          ["<C-q>"] = quickfix,
+          ["<M-q>"] = false,
         },
       },
     },
@@ -39,6 +46,14 @@ function M.setup()
       live_grep = { additional_args = { "--hidden", "--glob", exclude } },
       grep_string = { additional_args = { "--hidden", "--glob", exclude } },
       buffers = { sort_mru = true },
+      git_status = {
+        attach_mappings = function(_, map)
+          -- Git 목록에서도 Tab은 다른 목록과 같이 선택만 변경합니다.
+          map({ "i", "n" }, "<Tab>", actions.toggle_selection + actions.move_selection_worse)
+          map({ "i", "n" }, "<C-g>", actions.git_staging_toggle)
+          return true
+        end,
+      },
     },
   })
 end
@@ -50,22 +65,21 @@ end
 
 -- Telescope 명령어에 키맵 연결
 local map = vim.keymap.set
-map("n", "<leader>ff", function() builtin("find_files") end, { silent = true, desc = "Find files" })
-map("n", "<leader>fF", function() builtin("git_files") end, { silent = true, desc = "Find Git files" })
-map("n", "<leader>fg", function() builtin("live_grep") end, { silent = true, desc = "Search project text" })
-map("n", "<leader>fw", function() builtin("grep_string") end, { silent = true, desc = "Search word under cursor" })
+map("n", "<leader>ff", function() builtin("find_files") end, { silent = true, desc = "파일 검색" })
+map("n", "<leader>fF", function() builtin("git_files") end, { silent = true, desc = "Git 추적 파일 검색" })
+map("n", "<leader>fg", function() builtin("live_grep") end, { silent = true, desc = "프로젝트 문자열 검색" })
+map("n", "<leader>fw", function() builtin("grep_string") end, { silent = true, desc = "커서 아래 단어 검색" })
 map("n", "<leader>bw", function() builtin("buffers") end, { silent = true, desc = "열린 버퍼 검색" })
-map("n", "<leader>fh", function() builtin("help_tags") end, { silent = true, desc = "Search Neovim help" })
-map("n", "<leader>fo", function() builtin("oldfiles") end, { silent = true, desc = "Recent files" })
-map("n", "<leader>fs", function() builtin("lsp_document_symbols") end, { silent = true, desc = "Document symbols" })
+map("n", "<leader>fh", function() builtin("help_tags") end, { silent = true, desc = "Neovim 도움말 검색" })
+map("n", "<leader>fo", function() builtin("oldfiles") end, { silent = true, desc = "최근 파일 검색" })
+map("n", "<leader>fs", function() builtin("lsp_document_symbols") end, { silent = true, desc = "문서 심볼 검색" })
 map("n", "<leader>fS", function() builtin("lsp_dynamic_workspace_symbols") end, { silent = true, desc = "작업 공간 심볼 검색" })
-map("n", "<leader>fr", function() builtin("lsp_references") end, { silent = true, desc = "Find references" })
 map("n", "<leader>fR", function() builtin("resume") end, { silent = true, desc = "직전 검색 다시 열기" })
-map("n", "<leader>gs", function() builtin("git_status") end, { silent = true, desc = "Git 변경 파일 목록" })
-map("n", "<leader>fk", function() builtin("keymaps") end, { desc = "Search all keymaps", silent = true })
-map("n", "<leader>f/", function() builtin("current_buffer_fuzzy_find") end, { desc = "Search current buffer", silent = true })
+map("n", "<leader>Gs", function() builtin("git_status") end, { silent = true, desc = "Git 변경 파일 목록" })
+map("n", "<leader>fk", function() builtin("keymaps") end, { desc = "등록된 단축키 검색", silent = true })
+map("n", "<leader>f/", function() builtin("current_buffer_fuzzy_find") end, { desc = "현재 버퍼 본문 검색", silent = true })
 
--- Fuction for selecting buffers and performing vimdiff
+-- 두 버퍼를 선택해 비교합니다.
 function M.diff_buffers()
     M.setup()
     require('telescope.builtin').buffers {
@@ -95,7 +109,7 @@ function M.diff_buffers()
         end
     }
 end
-vim.keymap.set("n", "<leader>fd", M.diff_buffers, { silent = true, desc = "Compare two buffers" })
+vim.keymap.set("n", "<leader>bc", M.diff_buffers, { silent = true, desc = "버퍼 두 개 비교" })
 
 function M.find_files()
   builtin("find_files")

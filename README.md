@@ -114,7 +114,7 @@ wezterm
 - ble.sh 세부 설정: `blesh/README.md`
 - Bash 입력 개선: 문법 하이라이트, 히스토리 자동제안, 수동 자동완성 메뉴, prefix/substring 히스토리 검색
 - [Ghostty](ghostty/README.md)는 TokyoNight Night, Maple Mono NF Light 14pt, 셀 높이 +30%를 사용합니다. 30초 이상 걸린 명령이 비활성 터미널에서 끝나면 알림을 표시합니다.
-- [Neovim](nvim/README.md)은 0.12 이상이 필요합니다. `Ctrl+p`로 파일을 열고 `Ctrl+s`로 저장하십시오. `,bw`는 열린 버퍼, `,gs`는 Git 변경 파일, `,fR`은 직전 검색을 표시합니다.
+- [Neovim](nvim/README.md)은 0.12 이상이 필요합니다. `Ctrl+p`로 파일을 열고 `Ctrl+s`로 저장하십시오. `,?`로 [단축키 안내](nvim/KEYMAP.md)를 엽니다. `,gd`는 정의 이동, `,ff`는 파일 검색, `,bw`는 열린 버퍼 목록, `,Gs`는 Git 변경 파일 목록입니다.
 - [tmux](tmux/README.md)는 `Ctrl+b`를 접두 키로 사용합니다. 작업 경로를 유지하며 창을 만들고 복사에는 OSC 52를 사용합니다.
 - [Neovim](nvim/KEYMAP.md#lazygit과-lazydocker)과 [tmux](tmux/KEYMAP.md#lazygit과-lazydocker)에서 LazyGit과 LazyDocker를 팝업으로 엽니다. 실행 호스트의 `PATH`에 `lazygit`과 `lazydocker`가 있어야 합니다.
 

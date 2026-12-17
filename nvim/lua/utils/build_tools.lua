@@ -68,5 +68,5 @@ local function project_command(action)
   end)
 end
 
-vim.keymap.set("n", "<leader>cb", function() project_command("build") end, { desc = "프로젝트 빌드" })
-vim.keymap.set("n", "<leader>cl", function() project_command("clean") end, { desc = "빌드 결과 정리" })
+vim.keymap.set("n", "<leader>pb", function() project_command("build") end, { desc = "프로젝트 빌드" })
+vim.keymap.set("n", "<leader>pc", function() project_command("clean") end, { desc = "빌드 결과 정리" })

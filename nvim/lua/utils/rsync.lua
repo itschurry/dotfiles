@@ -78,18 +78,23 @@ end, {
 })
 
 local function confirm_rsync(direction)
-  local subpath = vim.fn.input("Subpath to sync (empty = all): ")
-  local label = subpath ~= "" and subpath or "all"
-  local choice = vim.fn.input(("Rsync %s %s ? (Y/n): "):format(direction, label))
-  if choice == "" or choice:lower() == "y" then
+  local subpath = vim.fn.input({
+    prompt = "동기화할 하위 경로를 입력하십시오. 비워 두면 전체를 선택합니다. ",
+    cancelreturn = "<취소>",
+  })
+  if subpath == "<취소>" then return end
+  local target = direction == "up" and "로컬 → 원격" or "원격 → 로컬"
+  local label = subpath ~= "" and subpath or "전체"
+  local message = ("%s · %s\n동기화를 실행하시겠습니까?"):format(target, label)
+  if vim.fn.confirm(message, "실행(&Y)\n취소(&N)", 2) == 1 then
     rsync(direction, subpath)
   end
 end
 
-vim.keymap.set("n", "<leader>ru", function()
+vim.keymap.set("n", "<leader>pu", function()
   confirm_rsync("up")
-end, { silent = true, desc = "Rsync up" })
+end, { silent = true, desc = "rsync 업로드 · 로컬 → 원격" })
 
-vim.keymap.set("n", "<leader>rd", function()
+vim.keymap.set("n", "<leader>pd", function()
   confirm_rsync("down")
-end, { silent = true, desc = "Rsync down" })
+end, { silent = true, desc = "rsync 다운로드 · 원격 → 로컬" })

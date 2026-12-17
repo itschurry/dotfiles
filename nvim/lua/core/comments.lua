@@ -15,7 +15,7 @@ function M.choose_filetype()
   vim.ui.select(choices, { prompt = "파일의 실제 문법 선택 (이 버퍼만 적용)" }, function(ft)
     if ft and vim.api.nvim_buf_is_valid(buf) then
       vim.bo[buf].filetype = ft
-      vim.notify("파일 형식: " .. ft .. ". 주석 키를 다시 누르세요. 디스크 내용은 변경하지 않았습니다.")
+      vim.notify("파일 형식: " .. ft .. ". 주석 키를 다시 누르십시오. 디스크 내용은 변경하지 않았습니다.")
     end
   end)
 end
@@ -23,13 +23,13 @@ end
 local function comment_keys(keys)
   if vim.bo.filetype == "json" then
     vim.schedule(function()
-      vim.notify("JSON은 주석을 허용하지 않습니다. 실제 형식이 JSONC인 경우에만 ,ft 또는 :setlocal filetype=jsonc로 선택하세요.", vim.log.levels.WARN)
+      vim.notify("JSON은 주석을 허용하지 않습니다. 실제 형식이 JSONC인 경우에만 ,bt 또는 :setlocal filetype=jsonc로 선택하십시오.", vim.log.levels.WARN)
     end)
     return ""
   end
   if vim.bo.commentstring == "" or not vim.bo.commentstring:find("%%s") then
     vim.schedule(function()
-      vim.notify("주석 문법을 알 수 없습니다. 파일의 실제 형식을 ,ft 또는 :setlocal filetype=<형식>으로 선택하세요.", vim.log.levels.WARN)
+      vim.notify("주석 문법을 알 수 없습니다. 파일의 실제 형식을 ,bt 또는 :setlocal filetype=<형식>으로 선택하십시오.", vim.log.levels.WARN)
     end)
     return ""
   end
@@ -40,11 +40,11 @@ function M.setup()
   -- Neovim 내장 gc/gcc를 사용해 Treesitter 없이도 commentstring으로 동작한다.
   for _, key in ipairs({ "<leader>/", "<M-/>" }) do
     vim.keymap.set("n", key, function() return comment_keys("gcc") end,
-      { expr = true, remap = true, desc = "Toggle comment" })
+      { expr = true, remap = true, desc = "현재 줄 주석 전환" })
     vim.keymap.set("x", key, function() return comment_keys("gc") end,
-      { expr = true, remap = true, desc = "Toggle selected lines comment" })
+      { expr = true, remap = true, desc = "선택한 줄 주석 전환" })
   end
-  vim.keymap.set("n", "<leader>ft", M.choose_filetype, { desc = "Choose buffer filetype" })
+  vim.keymap.set("n", "<leader>bt", M.choose_filetype, { desc = "버퍼의 파일 형식 선택" })
 end
 
 return M

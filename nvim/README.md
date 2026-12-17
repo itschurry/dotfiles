@@ -2,27 +2,35 @@
 
 Neovim용 Lua 설정입니다. 플러그인은 `site/pack/plugins/start`, `site/pack/plugins/opt`에 직접 설치합니다.
 
-[전체 단축키](KEYMAP.md)에서 모드별 키와 플러그인 조작법을 확인하십시오. Neovim에서는 `:view ~/.config/nvim/KEYMAP.md`로 열 수 있습니다.
+일반 모드에서 `,?`로 [전체 단축키](KEYMAP.md)를, `,gR`로 이 설정 안내를 여십시오. 두 문서 모두 `q`로 닫습니다.
 
-## 자주 쓰는 작업 (Leader는 `,`)
+## 자주 쓰는 작업
 
-- `,?`: 이 설정 안내 열기. `,fk`: 전체 단축키 검색. `,`를 누르고 기다리면 which-key 안내.
-- `,n`: 탐색기 열기/닫기. `,fn`: 현재 파일을 탐색기에서 찾기. 트리에서 `?` 또는 `g?`: 트리 단축키 안내.
-- `,bw`로 열린 버퍼를 최근 사용 순서로 검색하십시오. `,bb`는 탭에 표시된 문자로 버퍼를 선택합니다.
-- `,ff` 파일 찾기, `,fg` 프로젝트 문자열 검색, `,f/` 현재 파일 검색, `,fo` 최근 파일, `,fR` 직전 검색 복원
-- `,cp`는 상대 경로를, `,cP`는 절대 경로와 줄 번호를 복사합니다. `,cf`는 현재 버퍼를 포맷합니다.
-- `,gs`로 Git 변경 파일을 열고 `[g` / `]g`로 이전 / 다음 변경 위치로 이동하십시오. `,gd`로 현재 파일의 변경 내용을 표시하거나 숨깁니다.
-- 일반 모드에서 `,gG`로 LazyGit을, `,gD`로 LazyDocker를 엽니다.
-- Normal의 `Ctrl+p`: 파일 빠르게 열기. `,fw`: 커서 아래 단어를 프로젝트에서 검색.
-- `Ctrl+s` / `,w`: 저장, `,q`: 현재 창 닫기, `,d`: 현재 버퍼 닫기. 수정한 파일을 닫을 때는 저장 여부 확인.
-- `,d`와 BufferLine의 닫기는 편집 창과 탐색기 폭을 유지합니다. 마지막 파일을 닫으면 빈 편집 버퍼가 남습니다. 미저장 변경이 있으면 저장, 버리기, 취소 중 선택하십시오.
+일반 모드에서 **`,` → 기능 그룹 → 동작** 순서로 입력하십시오. `,` 다음에 잠시 기다리면 which-key가 그룹과 키를 표시합니다. 등록된 키는 `,fk`로 검색하십시오.
+
+| 그룹 | 주요 단축키 |
+| --- | --- |
+| `,g` 이동 | `,gd` 정의 · `,gi` 구현 · `,gt` 타입 정의 · `,gr` 참조 · `,gf` 커서 아래 파일 · `,gn` 트리에서 현재 파일 |
+| `,g` 도구와 문서 열기 | `,gG` LazyGit · `,gD` LazyDocker · `,gR` README |
+| `,f` 검색 | `,ff` 파일명 · `,fg` 프로젝트 본문 · `,fw` 커서 아래 단어 · `,f/` 현재 파일 · `,fo` 최근 파일 · `,fR` 직전 검색 |
+| `,b` 버퍼 | `,bw` 최근 사용 순 목록 · `,bb` 문자로 선택 · `,bd` 닫기 · `,bc` 비교 · `,bp` 상대 경로 복사 · `,bP` 절대 경로와 줄 번호 복사 |
+| `,c` 코드 | `,cr` 이름 변경 · `,ca` 코드 액션 · `,cs` 함수 인자 · `,cf` 포맷 |
+| `,G` Git | `,Gs` 변경 파일 · `,Gp` 변경 구간 미리보기 · `,Gd` 변경 표시 전환 |
+| `,p` 프로젝트 | `,pb` 빌드 · `,pc` 정리 · `,pu` 업로드 · `,pd` 다운로드 |
+| `,r` REST | `,rr` 요청 전송 · `,rl` 마지막 요청 재전송 · `,re` 환경 파일 선택 |
+| `,m` Markdown | `,mt` 렌더링 전환 · `,mp` 미리보기 |
+| `,F` Flutter | `,Fr` 실행 · `,FR` Hot Reload · `,FS` Hot Restart · `,Fq` 종료 |
+
+**`,gd`는 정의 이동, `,gD`는 LazyDocker, `,Gd`는 Git 변경 표시입니다.** LSP 이동 키는 언어 서버가 연결된 버퍼에서 사용할 수 있습니다.
+
+- `Ctrl+p`로 파일을 검색하고 `Ctrl+s` 또는 `,w`로 저장하십시오. `,n`은 파일 트리, `,t`는 심볼 탐색기를 전환합니다.
+- `,z` / `,x`로 이전 / 다음 버퍼로 이동하십시오. `,d`와 `,bd`는 창 배치와 탐색기 폭을 유지하며 버퍼를 닫습니다. 마지막 파일을 닫으면 빈 편집 버퍼가 남습니다. 미저장 변경이 있으면 저장, 버리기, 취소 중 선택하십시오.
 - `:q`, `:x`, `:wq`, `,q`로 마지막 편집 창을 닫으면 같은 탭의 탐색기도 닫힙니다. 다른 탭이 없으면 Neovim을 종료합니다.
-- `:bd`와 `:bdelete`는 기본 동작을 유지합니다. 탐색기 안에서 `,d`는 동작하지 않습니다. 트리는 `q` 또는 `,n`으로 닫으십시오.
-- 검색 창에서 `Ctrl+n/p`: 선택 이동, Enter: 열기, `Esc`: 바로 닫기.
-- 자동완성: `Ctrl+Space`로 열기, `Tab` / `Shift+Tab`으로 다음/이전 후보 선택, Enter로 확정. 완성창이 닫혀 있으면 Tab은 일반 들여쓰기, 방향키는 커서 이동, `Ctrl+k/j`는 스니펫 이동.
-- 코드: `gd` / F12 정의, `gr` 참조 목록, F2 / `,rn` 심볼 이름 변경, `K` 문서, `,ca` 코드 액션, `,cs` 함수 인자 안내.
-- 진단: `[d` / `]d` 이전/다음 오류·경고, `,e` 현재 위치 상세, `,E` 프로젝트 진단 목록. `,gp`: Git 변경 미리보기.
-- 마우스: 코드·탭 클릭, 선택, 스크롤, 분할 경계 드래그. 터미널 자체 텍스트 선택은 Shift를 누르고 드래그.
+- `:bd`와 `:bdelete`는 기본 동작을 유지합니다. 탐색기에서는 `,d`와 `,bd`가 동작하지 않습니다. 트리는 `q` 또는 `,n`으로 닫으십시오.
+- 검색 창에서 `Ctrl+n` / `Ctrl+p`로 이동하고 `Enter`로 열거나 `Esc`로 닫으십시오. `Tab`으로 항목을 표시한 뒤 `Ctrl+q`로 Quickfix에 보냅니다. 선택 표시가 없으면 전체 결과를 보냅니다.
+- 자동 완성은 `Ctrl+Space`로 열고 `Tab` / `Shift+Tab`으로 후보를 선택한 뒤 `Enter`로 확정하십시오. 완성 창이 닫혀 있으면 `Tab`은 일반 들여쓰기입니다. 방향키는 커서 이동, `Ctrl+k` / `Ctrl+j`는 스니펫 이동입니다.
+- `[d` / `]d`로 이전 / 다음 진단으로 이동합니다. `,e`는 현재 줄 진단, `,E`는 전체 진단 목록입니다.
+- 마우스로 코드와 탭을 선택하고 분할 경계를 조절합니다. 터미널 자체 텍스트 선택은 `Shift`를 누르고 드래그하십시오.
 
 ### 파일/폴더 정리
 
@@ -46,7 +54,7 @@ Neovim용 Lua 설정입니다. 플러그인은 `site/pack/plugins/start`, `site/
 
 여러 파일은 각각 `m`으로 표시한 뒤 목적지 폴더에서 `bmv`를 누르십시오.
 경로를 확인하고 Enter로 이동하거나 Esc로 취소하십시오. 남은 표시는 `mc`로 해제합니다.
-왼쪽 탐색기로 이동하려면 `,h`를, 현재 파일을 탐색기에서 바로 찾으려면 `,fn`을 누르십시오.
+왼쪽 탐색기로 이동하려면 `,h`를, 현재 파일을 탐색기에서 바로 찾으려면 `,gn`을 누르십시오.
 
 기본적으로 숨김 파일은 숨기고 Git이 무시하는 일반 파일은 표시합니다. `.git`에는 별도 제외 필터가 적용됩니다.
 `H`로 숨김 파일, `I`로 Git 무시 파일, `U`로 사용자 제외 필터 표시를 전환하십시오.
@@ -243,7 +251,7 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 
 ## 단축키
 
-Leader 키는 `,`입니다.
+Leader 키는 `,`입니다. [기능별 접두사](KEYMAP.md#기능별-접두사)에서 그룹별로 확인하십시오.
 
 ### 기본
 
@@ -256,8 +264,6 @@ Leader 키는 `,`입니다.
 | Visual | `<` / `>` | 들여쓰기 변경 후 선택 유지 |
 | Normal/Visual | `<leader>y` | 시스템 클립보드로 yank |
 | Normal | `<leader>P` | 시스템 클립보드에서 paste |
-| Normal | `<leader>cp` | 현재 작업 디렉터리 기준 파일 상대 경로 복사 |
-| Normal | `<leader>cP` | 파일 절대 경로와 줄 번호 복사 (`경로:줄번호`) |
 
 ### 창/버퍼
 
@@ -265,13 +271,17 @@ Leader 키는 `,`입니다.
 | --- | --- | --- |
 | Normal | `<leader>z` | 이전 버퍼로 이동 |
 | Normal | `<leader>x` | 다음 버퍼로 이동 |
-| Normal | `<leader>d` | 편집 창과 탐색기 폭을 유지하며 현재 버퍼 닫기 |
+| Normal | `<leader>bd` 또는 `<leader>d` | 편집 창과 탐색기 폭을 유지하며 현재 버퍼 닫기 |
 | Normal | `<leader>bw` | 열린 버퍼 목록 검색 (Telescope, 최근 사용 순서) |
 | Normal | `<leader>bb` | BufferLine 버퍼 선택 |
 | Normal | `<leader>bD` | BufferLine 버퍼 선택 후 닫기 |
 | Normal | `<leader>bo` | 현재 버퍼만 남기고 닫기 |
 | Normal | `<leader>bL` | 현재 버퍼 왼쪽 버퍼 닫기 |
 | Normal | `<leader>bR` | 현재 버퍼 오른쪽 버퍼 닫기 |
+| Normal | `<leader>bc` | 버퍼 두 개 비교 |
+| Normal | `<leader>bp` | 현재 작업 디렉터리 기준 파일 상대 경로 복사 |
+| Normal | `<leader>bP` | 파일 절대 경로와 줄 번호 복사 (`경로:줄번호`) |
+| Normal | `<leader>bt` | 현재 버퍼의 실제 파일 형식 선택 |
 | Normal | `<leader>v` | 좌우 split 생성 |
 | Normal | `<leader>s` | 상하 split 생성 |
 | Normal | `<leader>h` | 왼쪽 split으로 이동 |
@@ -307,8 +317,10 @@ Leader 키는 `,`입니다.
 | Normal | `<leader>fo` | Telescope 최근 파일 |
 | Normal | `<leader>fs` | Telescope 문서 심볼 |
 | Normal | `<leader>fS` | 작업 공간 심볼 검색 (LSP 지원 필요) |
-| Normal | `<leader>fr` | Telescope 참조 찾기 |
-| Normal | `<leader>fd` | 버퍼 2개 선택해서 diff |
+| Normal | `<leader>gn` | 파일 트리에서 현재 파일로 이동 |
+| Normal | `<leader>gf` 또는 `gf` | 커서 아래 파일로 이동 |
+| Normal | `<leader>fk` | 단축키 검색 |
+| Normal | `<leader>f/` | 현재 버퍼 본문 검색 |
 | Insert | `<C-n>` | Telescope 선택 항목 아래로 이동 |
 | Insert | `<C-p>` | Telescope 선택 항목 위로 이동 |
 | Insert/Normal | `<Esc>` | Telescope 닫기 |
@@ -317,18 +329,17 @@ Leader 키는 `,`입니다.
 
 | 모드 | 키 | 동작 |
 | --- | --- | --- |
-| Normal | `gd` | 정의로 이동 |
+| Normal | `<leader>gd` 또는 `gd` | 정의로 이동 |
 | Normal | `<F12>` | 정의로 이동 |
 | Normal | `gD` | 선언으로 이동 |
-| Normal | `gi` | 구현으로 이동 |
-| Normal | `gy` | 타입 정의로 이동 |
-| Normal | `gr` | 참조를 Telescope에서 찾기 |
+| Normal | `<leader>gi` 또는 `gi` | 구현으로 이동 |
+| Normal | `<leader>gt` 또는 `gy` | 타입 정의로 이동 |
+| Normal | `<leader>gr` | 참조를 Telescope에서 찾기 |
 | Normal | `K` | hover 문서 보기 |
 | Normal | `<leader>e` | 현재 위치 진단 팝업 |
 | Normal | `<leader>E` | 전체 진단 Telescope로 보기 |
 | Normal | `<leader>ca` | code action |
-| Normal | `<leader>rn` | symbol rename |
-| Normal | `<F2>` | symbol rename |
+| Normal | `<leader>cr` 또는 `<F2>` | 심볼 이름 변경 |
 | Normal | `<leader>cs` | 함수 인자 안내 |
 | Normal | `[d` / `]d` | 이전/다음 진단 (Neovim 기본 키) |
 | Normal | `<leader>cf` | 현재 버퍼 포맷 |
@@ -340,9 +351,9 @@ Leader 키는 `,`입니다.
 | `,gG` | 현재 파일이 속한 Git 저장소에서 LazyGit 열기 |
 | `,gD` | Neovim 작업 디렉터리(`:pwd`)에서 LazyDocker 열기 |
 | `[g` / `]g` | 스테이징 전의 이전 / 다음 변경 위치로 이동 |
-| `,gp` | 현재 변경 미리보기 |
-| `,gd` | 현재 파일과 Git 인덱스의 차이 표시 전환 |
-| `,gs` | 변경 파일 목록 열기. Enter로 파일 열기, Tab으로 스테이징 전환 |
+| `,Gp` | 현재 변경 미리보기 |
+| `,Gd` | 현재 파일과 Git 인덱스의 차이 표시 전환 |
+| `,Gs` | 변경 파일 목록 열기. `Enter`로 파일 열기, `Tab`으로 선택, `Ctrl+g`로 현재 항목 스테이징 전환 |
 
 두 앱은 tmux 없이도 화면 너비와 높이의 90% 크기로 열립니다. `Esc`는 앱에 전달합니다. 정상 종료하면 편집 화면으로 돌아가고 오류로 종료하면 출력을 확인할 수 있도록 팝업을 유지합니다. LazyGit 종료 시 `:checktime`으로 외부 파일 변경을 확인합니다.
 
@@ -352,13 +363,12 @@ Leader 키는 `,`입니다.
 | --- | --- | --- |
 | Normal/Visual | `<leader>/` | 라인 주석 토글 |
 | Normal/Visual | `<M-/>` | 라인 주석 토글 (`<leader>/`와 동일) |
-| Normal | `<leader>ft` | 현재 버퍼의 실제 파일 형식 선택 |
 
 주석은 확장자뿐 아니라 파일 이름·경로·shebang으로 감지한 filetype과 commentstring을 사용합니다.
 `.ssh/config`, `.ssh/config.d/*`, `.bashrc`, Dockerfile, Makefile, `.env`, `.env.*`, `.clangd` 등도 지원합니다.
 주석 전용 parser 설치는 필요 없습니다. HTML/CSS처럼 줄 주석이 없는 형식은 해당 형식의 주석 구문으로 줄을 감쌉니다.
-알 수 없는 파일은 내용을 변경하지 않고 `,ft` 또는 `:setlocal filetype=<형식>`으로 실제 문법을 지정하도록 안내합니다.
-`,ft`는 버퍼에만 적용하며 파일 내용을 변환하지 않습니다. 목록에 없는 형식은 `:setlocal filetype=<형식>`으로 지정합니다.
+알 수 없는 파일은 내용을 변경하지 않고 `,bt` 또는 `:setlocal filetype=<형식>`으로 실제 문법을 지정하도록 안내합니다.
+`,bt`는 버퍼에만 적용하며 파일 내용을 변환하지 않습니다. 목록에 없는 형식은 `:setlocal filetype=<형식>`으로 지정합니다.
 엄격한 JSON은 주석을 허용하지 않습니다. 실제로 JSONC를 받는 파일/도구인 경우에만 JSONC를 선택합니다.
 `Alt+/` 전달 여부는 터미널에 따라 다르므로 기본 키는 `,/`이며, 내장 `gcc` / Visual `gc`도 사용할 수 있습니다.
 
@@ -395,10 +405,10 @@ Leader 키는 `,`입니다.
 
 | 모드 | 키 | 동작 |
 | --- | --- | --- |
-| Normal | `<leader>cb` | 대상 아키텍처와 프로필을 선택해 프로젝트 빌드 |
-| Normal | `<leader>cl` | 선택한 대상의 빌드 결과 정리 (기본 취소) |
-| Normal | `<leader>ru` | rsync 업로드 |
-| Normal | `<leader>rd` | rsync 다운로드 |
+| Normal | `<leader>pb` | 대상 아키텍처와 프로필을 선택해 프로젝트 빌드 |
+| Normal | `<leader>pc` | 선택한 대상의 빌드 결과 정리 (기본 취소) |
+| Normal | `<leader>pu` | rsync 업로드 |
+| Normal | `<leader>pd` | rsync 다운로드 |
 | Terminal | `<Esc>` | rsync 또는 `:PlugUpdate` 팝업 닫기 |
 
 ### Flutter
@@ -433,7 +443,7 @@ Leader 키는 `,`입니다.
 
 ### 도움말 창과 man 페이지
 
-- `:Man`과 `:help` 창은 일반 모드에서 `q`로 닫으십시오. `,?` 안내는 `q` 또는 `,d`, 탐색기 도움말은 `q` 또는 Esc로 닫습니다.
+- `:Man`과 `:help` 창은 일반 모드에서 `q`로 닫으십시오. `,?`와 `,gR` 안내는 `q` 또는 `,d`, 탐색기 도움말은 `q` 또는 Esc로 닫습니다.
 - `K`는 LSP가 연결된 파일에서 심볼 문서를 표시합니다. SSH 옵션에서는 man 페이지, 셸 명령에서는 내장 도움말 또는 man 페이지를 엽니다.
 - Neovim 터미널에서 man이나 셸 도움말을 열면 입력 모드로 전환합니다. 일반 모드로 돌아와도 `h`와 `q`는 도움말 프로그램에 전달합니다. 짧은 내장 도움말은 명령이 끝난 뒤에도 `q`를 누를 때까지 표시합니다.
 - 외부 `less`에서 `h`로 도움말을 열었다면 `q`로 본문에 돌아온 뒤 다시 `q`를 눌러 종료하십시오. 내장 `:Man`과 `:help`의 `h`는 왼쪽 이동입니다.
@@ -466,12 +476,14 @@ vim.g.rsync_config_path = vim.fn.getcwd() .. "/.nvim-rsync.lua"
 
 현재 파일에서 상위 디렉터리로 올라가며 `deploy.env`를 찾습니다. `scripts/deploy-kit/lib/common.sh`와 해당 실행 스크립트가 있는 프로젝트에서 사용하십시오. 기존 `vim.g.build_tool` 설정은 사용하지 않습니다.
 
-- `,cb`에서 `amd64` 또는 `arm64`와 `debug` 또는 `release` 조합을 선택하십시오. `scripts/build.sh build <프로필> <아키텍처>`를 실행합니다. Docker, 크로스 컴파일, 네이티브 빌드 선택은 프로젝트가 처리합니다.
+- `,pb`에서 `amd64` 또는 `arm64`와 `debug` 또는 `release` 조합을 선택하십시오. `scripts/build.sh build <프로필> <아키텍처>`를 실행합니다. Docker, 크로스 컴파일, 네이티브 빌드 선택은 프로젝트가 처리합니다.
 - `scripts/lib/colcon.sh`가 있는 프로젝트에서는 패키지 하나를 지정할 수 있습니다. 전체 빌드는 이름을 비워 두고 Enter를 누르십시오.
-- `,cl`은 실행 전에 대상 경로를 표시합니다. 삭제를 선택하면 `scripts/clean.sh <프로필> <아키텍처>`를 실행합니다. `build`, `install`, `log` 아래 선택한 대상과 프로젝트가 `CLEAN_EXTRA`에 지정한 항목이 삭제됩니다.
+- `,pc`는 실행 전에 대상 경로를 표시합니다. 삭제를 선택하면 `scripts/clean.sh <프로필> <아키텍처>`를 실행합니다. `build`, `install`, `log` 아래 선택한 대상과 프로젝트가 `CLEAN_EXTRA`에 지정한 항목이 삭제됩니다.
 - 결과는 quickfix 목록에 기록합니다. 실패 시 목록이 열립니다. `:cnext`와 `:cprev`로 오류 위치를 이동하십시오.
 
 ## Rsync 설정
+
+`,pu`로 업로드하거나 `,pd`로 다운로드합니다. 하위 경로를 비우면 전체를 선택합니다. 방향과 범위를 확인한 뒤 `Y`로 실행하십시오. 기본값은 취소입니다. 아래 명령어를 직접 실행하면 확인 창을 거치지 않습니다.
 
 프로젝트 루트에 `.nvim-rsync.lua`를 만드십시오. 없으면 `:RsyncUp`, `:RsyncDown`은 바로 실패합니다.
 

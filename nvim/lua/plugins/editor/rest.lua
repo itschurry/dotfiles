@@ -46,14 +46,14 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.keymap.set("n", "<leader>rr", function()
   setup()
   vim.cmd("Rest run")
-end, { silent = true, desc = "Run REST request under cursor" })
+end, { silent = true, desc = "현재 REST 요청 전송" })
 
 vim.keymap.set("n", "<leader>rl", function()
   setup()
   vim.cmd("Rest last")
-end, { silent = true, desc = "Run last REST request" })
+end, { silent = true, desc = "마지막 REST 요청 다시 전송" })
 
 vim.keymap.set("n", "<leader>re", function()
   setup()
   vim.cmd("Rest env select")
-end, { silent = true, desc = "Select REST env file" })
+end, { silent = true, desc = "REST 환경 파일 선택" })

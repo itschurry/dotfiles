@@ -51,12 +51,12 @@ require("flutter-tools").setup({
 
 local map = vim.keymap.set
 
-map("n", "<leader>Fl", "<cmd>FlutterLogToggle<CR>", { silent = true, desc = "Flutter log toggle" })
-map("n", "<leader>Fo", "<cmd>FlutterOutlineToggle<CR>", { silent = true, desc = "Flutter outline toggle" })
-map("n", "<leader>Fp", "<cmd>FlutterPubGet<CR>", { silent = true, desc = "Flutter pub get" })
-map("n", "<leader>Fq", "<cmd>FlutterQuit<CR>", { silent = true, desc = "Flutter quit" })
-map("n", "<leader>Fr", "<cmd>FlutterRun<CR>", { silent = true, desc = "Flutter run" })
-map("n", "<leader>FR", "<cmd>FlutterReload<CR>", { silent = true, desc = "Flutter hot reload" })
-map("n", "<leader>FS", "<cmd>FlutterRestart<CR>", { silent = true, desc = "Flutter hot restart" })
-map("n", "<leader>Fd", "<cmd>FlutterDevices<CR>", { silent = true, desc = "Flutter devices" })
-map("n", "<leader>Fe", "<cmd>FlutterEmulators<CR>", { silent = true, desc = "Flutter emulators" })
+map("n", "<leader>Fl", "<cmd>FlutterLogToggle<CR>", { silent = true, desc = "Flutter 로그 전환" })
+map("n", "<leader>Fo", "<cmd>FlutterOutlineToggle<CR>", { silent = true, desc = "Flutter 위젯 구조 전환" })
+map("n", "<leader>Fp", "<cmd>FlutterPubGet<CR>", { silent = true, desc = "Flutter 패키지 가져오기" })
+map("n", "<leader>Fq", "<cmd>FlutterQuit<CR>", { silent = true, desc = "Flutter 앱 종료" })
+map("n", "<leader>Fr", "<cmd>FlutterRun<CR>", { silent = true, desc = "Flutter 앱 실행" })
+map("n", "<leader>FR", "<cmd>FlutterReload<CR>", { silent = true, desc = "Flutter Hot Reload" })
+map("n", "<leader>FS", "<cmd>FlutterRestart<CR>", { silent = true, desc = "Flutter Hot Restart" })
+map("n", "<leader>Fd", "<cmd>FlutterDevices<CR>", { silent = true, desc = "Flutter 기기 목록" })
+map("n", "<leader>Fe", "<cmd>FlutterEmulators<CR>", { silent = true, desc = "Flutter 에뮬레이터 목록" })
