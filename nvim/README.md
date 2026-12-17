@@ -18,7 +18,7 @@ Neovim용 Lua 설정입니다. 플러그인은 `site/pack/plugins/start`, `site/
 | `,G` Git | `,Gs` 변경 파일 · `,Gp` 변경 구간 미리보기 · `,Gd` 변경 표시 전환 |
 | `,p` 프로젝트 | `,pb` 빌드 · `,pc` 정리 · `,pu` 업로드 · `,pd` 다운로드 |
 | `,r` REST | `,rr` 요청 전송 · `,rl` 마지막 요청 재전송 · `,re` 환경 파일 선택 |
-| `,m` Markdown | `,mt` 렌더링 전환 · `,mp` 미리보기 |
+| `,m` Markdown | `,mr` 읽기 모드 · `,mt` 렌더링 전환 · `,mp` 미리보기 |
 | `,F` Flutter | `,Fr` 실행 · `,FR` Hot Reload · `,FS` Hot Restart · `,Fq` 종료 |
 
 **`,gd`는 정의 이동, `,gD`는 LazyDocker, `,Gd`는 Git 변경 표시입니다.** LSP 이동 키는 언어 서버가 연결된 버퍼에서 사용할 수 있습니다.
@@ -171,6 +171,7 @@ SSH 밖에서는 시스템 클립보드를 사용합니다.
 
 ```text
 init.lua
+colors/graphite.lua       CodeReader의 먹색과 옥빛 테마
 lua/core/                 기본 옵션, 키맵, autocommand, 프로젝트 설정
 lua/plugins/init.lua      플러그인 설치/업데이트
 lua/plugins/ui/           화면, 트리, 상태줄, 대시보드
@@ -188,9 +189,9 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 - Leader: `,`
 - 클립보드: `unnamed,unnamedplus`. SSH 접속 시 `SSH_CONNECTION`으로 감지하고 내장 OSC 52 provider를 지정해 로컬 터미널 클립보드와 연결합니다.
 - 단축키 안내: `which-key.nvim`. Leader(`,`)나 단축키 접두 키를 누르고 300ms 기다리면 화면 아래에 후속 키 목록이 표시됩니다. `Esc`로 닫습니다.
-- 테마: `TokyoNight Night`, 불투명 배경. 주석은 밝은 회청색 평문, 비활성 창도 동일한 대비 유지.
+- 기본 테마는 CodeReader의 [먹색과 옥빛](colors/graphite.lua)입니다. 먹색 배경(`#1B1D1D`), 본문(`#E6E4DC`), 옥빛 강조색(`#8ED0C0`)과 구문별 색상을 사용합니다. 설정을 갱신한 뒤 Neovim을 다시 시작하십시오.
 - 화면: true color, 현재 줄/줄 번호 강조, 고정 1컬럼 Git/진단 gutter, 팝업 투명도 제거.
-- Ghostty: `../ghostty/config`의 `Maple Mono NF Light` 14pt와 셀 높이 +30%를 함께 적용. 획 두껍게 처리는 비활성화. 적용 후 Ghostty에서 `Cmd+R`, Neovim 재시작.
+- 줄 간격은 [로컬 터미널](../README.md#터미널-줄-간격)에서 설정합니다. SSH와 tmux에서도 접속한 컴퓨터의 터미널 설정을 사용합니다.
 - 상태줄: 분할 창 전체에서 하나만 표시, 구분 장식 제거, 파일 경로는 작업 디렉터리 기준 상대 경로.
 - 편집: 마우스 활성화, 새 분할은 오른쪽/아래, 코드 자동 줄바꿈 비활성화. Markdown/텍스트/커밋 메시지는 단어 단위 줄바꿈.
 - 수정 보존: 지속 undo (`stdpath("state")/undo`), 닫기 전 저장 확인. 외부 수정은 창 복귀 시 확인하며 저장하지 않은 변경은 자동으로 덮어쓰지 않습니다.
@@ -200,7 +201,7 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 - 들여쓰기: 얇고 낮은 대비의 세로 가이드. 현재 scope의 시작/끝 밑줄은 표시하지 않음.
 - BufferLine 구분선: 얇은 선(`thin`). 탭의 닫기 버튼과 중간/오른쪽 클릭 지원, 수정된 파일은 저장 확인.
 - 로딩 정책:
-  - 파일 없이 시작하면 Alpha가 초기 빈 버퍼를 대시보드로 재사용합니다. 탐색기에서 첫 파일을 열면 버퍼 목록에 빈 `[No Name]` 항목이 남지 않습니다. 테마는 `TokyoNight Night`이며 LSP와 자동 완성, 추가 UI 설정은 지연 로드합니다.
+  - 파일 없이 시작하면 Alpha가 초기 빈 버퍼를 대시보드로 재사용합니다. 탐색기에서 첫 파일을 열면 버퍼 목록에 빈 `[No Name]` 항목이 남지 않습니다. LSP와 자동 완성, 추가 UI 설정은 지연 로드합니다.
   - 파일 시작: 테마를 먼저 적용하고 LSP/자동완성/Markdown은 즉시 로드, UI/탐색/indent는 지연 로드합니다.
 - 플러그인 배치: 자동 로드가 필요한 최소 플러그인만 `start`에 두고, 테마/LSP/완성/UI/탐색 플러그인은 `opt`에 둔 뒤 설정 파일에서 `packadd`로 로드합니다.
 - Lua Treesitter parser: Neovim 번들 parser를 우선 사용합니다. `nvim-treesitter` 안의 오래된 prebuilt parser가 런타임 query와 충돌하는 걸 막기 위해서입니다.
@@ -228,7 +229,8 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
   - JSON: `jq`
   - YAML: `yamlfmt`
 - Markdown 보기: `render-markdown.nvim`
-  - Markdown 파일에서 기본 활성화
+  - Markdown은 절대 줄 번호를 사용합니다. 제목과 인라인 코드에는 배경 없이 옥빛 글자를 표시하고 목록 기호는 회색으로 표시합니다.
+  - `,mr`로 읽기 모드를 전환하십시오. 줄 번호와 표시 열을 숨기고 본문을 최대 120열로 가운데에 배치합니다. 화면에서만 줄을 바꾸며 파일 내용은 유지합니다.
   - 토글: `<leader>mt`
   - 분할 미리보기: `<leader>mp`
   - 명령어: `:RenderMarkdown toggle`, `:RenderMarkdown preview`
@@ -378,6 +380,7 @@ Leader 키는 `,`입니다. [기능별 접두사](KEYMAP.md#기능별-접두사)
 | 모드 | 키 | 동작 |
 | --- | --- | --- |
 | Normal | `<leader>mt` | Markdown 렌더링 토글 |
+| Normal | `<leader>mr` | Markdown 읽기 모드 전환 |
 | Normal | `<leader>mp` | Markdown 렌더링 분할 미리보기 |
 
 ### REST

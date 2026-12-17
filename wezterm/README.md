@@ -59,7 +59,7 @@ wezterm/
 
 - default shell: Windows에서만 `wsl.exe -d Ubuntu-24.04 --cd ~`
 - theme: `Hardcore`
-- font: `JetBrainsMono NFM`, 11pt
+- 글꼴은 `JetBrainsMono NFM` 11pt이며 줄 높이는 기본의 1.3배입니다.
 - opacity: `0.86`
 - blur/backdrop: macOS blur `24`, Windows Acrylic
 - accent color: `#0f1117`

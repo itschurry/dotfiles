@@ -84,7 +84,8 @@ wezterm
 ├── nvim/
 │   └── README.md
 ├── scripts/
-│   └── merge_compile_commands.py
+│   ├── merge_compile_commands.py
+│   └── set-windows-terminal-spacing.ps1
 ├── starship/
 │   ├── README.md
 │   └── starship.toml
@@ -119,6 +120,19 @@ wezterm
 - [Neovim](nvim/README.md)은 0.12 이상이 필요합니다. `Ctrl+p`로 파일을 열고 `Ctrl+s`로 저장하십시오. `,?`로 [단축키 안내](nvim/KEYMAP.md)를 엽니다. `,gd`는 정의 이동, `,ff`는 파일 검색, `,bw`는 열린 버퍼 목록, `,Gs`는 Git 변경 파일 목록입니다.
 - [tmux](tmux/README.md)는 `Ctrl+b`를 접두 키로 사용합니다. 상태 표시줄에서 다음 키를 확인하십시오. `Ctrl+b` → `?`로 [단축키 안내](tmux/KEYMAP.md)를 열고 `Ctrl+b` → `f` → `k`로 단축키를 검색합니다. 새 창은 현재 경로에서 열리며 복사에는 OSC 52를 사용합니다.
 - [Neovim](nvim/KEYMAP.md#lazygit과-lazydocker)과 [tmux](tmux/KEYMAP.md#lazygit과-lazydocker)에서 LazyGit과 LazyDocker를 팝업으로 엽니다. 실행 호스트의 `PATH`에 `lazygit`과 `lazydocker`가 있어야 합니다.
+
+## 터미널 줄 간격
+
+Neovim의 기본 테마는 [먹색과 옥빛](nvim/colors/graphite.lua)입니다. Markdown에서 `,mr`로 최대 120열 읽기 모드를 전환하십시오. SSH로 접속할 때 줄 간격은 로컬 터미널에서 결정합니다.
+
+- Ghostty와 WezTerm은 기본 셀 높이를 30% 늘립니다.
+- Windows Terminal의 기본 또는 동적 PowerShell 프로필에서는 SSH 접속 전에 **Windows 쪽 저장소 루트**에서 다음 명령을 실행하십시오.
+
+```powershell
+.\scripts\set-windows-terminal-spacing.ps1
+```
+
+현재 프로필의 `font.cellHeight`를 `"1.65"`로 지정하는 [설정 조각](https://learn.microsoft.com/windows/terminal/json-fragment-extensions)을 별도 파일로 저장합니다. 기존 `settings.json`과 글꼴은 유지합니다. 프로필에 직접 지정한 값이 있으면 해당 값이 우선합니다. Windows Terminal을 다시 시작하십시오. 되돌리려면 명령이 출력한 파일만 삭제하십시오.
 
 ## 공통 단축키
 

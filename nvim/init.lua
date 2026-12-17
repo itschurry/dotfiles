@@ -8,8 +8,9 @@ else
     end
 
     local function setup_theme()
+      vim.cmd.colorscheme("graphite")
       -- require("theme.catppuccin")
-      require("theme.tokyonight")
+      -- require("theme.tokyonight")
       -- require("theme.github")
       -- require("theme.nightfox")
     end

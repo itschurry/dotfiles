@@ -38,6 +38,7 @@ local config = {
 
   font = wezterm.font('JetBrainsMono NFM'),
   font_size = 11,
+  line_height = 1.3,
   harfbuzz_features = { 'calt=0', 'liga=0' },
 
   default_cursor_style = 'SteadyBar',

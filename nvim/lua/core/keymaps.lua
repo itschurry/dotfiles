@@ -6,7 +6,7 @@ vim.g.tmux_navigator_no_mappings = 1
 map("n", "<leader><Space>", "<cmd>nohlsearch<CR>", { silent = true, desc = "검색 강조 해제" })
 map("n", "<leader>N", function()
   vim.wo.number = not vim.wo.number
-  vim.wo.relativenumber = vim.wo.number
+  vim.opt_local.relativenumber = vim.wo.number and vim.bo.filetype ~= "markdown"
 end, { silent = true, desc = "줄 번호 전환" })
 map("n", "<leader>W", "<cmd>setlocal wrap!<CR>", { silent = true, desc = "자동 줄바꿈 전환" })
 map("n", "<leader>u", ":redo<CR>", { silent = true, desc = "다시 실행" })

@@ -6,12 +6,34 @@ local function setup()
   end
   loaded = true
   vim.cmd("packadd render-markdown.nvim")
-  require("render-markdown").setup({})
+  require("render-markdown").setup({
+    heading = { sign = false, icons = {}, backgrounds = {} },
+    bullet = { icons = { "•" } },
+  })
 end
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "markdown",
-  callback = setup,
+  callback = function(event)
+    setup()
+    vim.opt_local.relativenumber = false
+    vim.keymap.set("n", "<leader>mr", function()
+      require("zen-mode").toggle({
+        window = {
+          width = 120,
+          options = {
+            signcolumn = "no",
+            foldcolumn = "0",
+            cursorline = false,
+            wrap = true,
+            linebreak = true,
+            breakindent = true,
+          },
+        },
+        plugins = { twilight = { enabled = false } },
+      })
+    end, { buffer = event.buf, silent = true, desc = "Markdown 읽기 모드 전환" })
+  end,
 })
 
 vim.keymap.set("n", "<leader>mt", function()

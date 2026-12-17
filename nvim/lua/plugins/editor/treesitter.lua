@@ -70,7 +70,7 @@ vim.api.nvim_create_autocmd("FileType", {
 start_treesitter(vim.api.nvim_get_current_buf())
 
 vim.api.nvim_set_hl(0, "@type", { link = "Type" })
-vim.api.nvim_set_hl(0, "@type.builtin", { link = "Keyword" })
+vim.api.nvim_set_hl(0, "@type.builtin", { link = "Keyword", default = true })
 vim.api.nvim_set_hl(0, "@namespace", { link = "Identifier" })
 vim.api.nvim_set_hl(0, "@class", { link = "Structure" })
 vim.api.nvim_set_hl(0, "@struct", { link = "Structure" })
