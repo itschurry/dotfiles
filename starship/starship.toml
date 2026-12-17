@@ -1,52 +1,61 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Pure 구성에 TokyoNight 색상과 개발 환경 정보를 적용
+# Neovim의 먹색과 옥빛 테마에 맞춘 두 줄 프롬프트
 add_newline = true
-continuation_prompt = '[..](#8892b0) '
+palette = 'graphite'
+continuation_prompt = '[..](muted) '
 format = """
-$username\
-$hostname\
+($username$hostname )\
 $directory\
 $git_branch\
 $git_commit\
 $git_state\
 $git_status\
 $python\
-$status\
 $line_break\
+$status\
 $character"""
 right_format = ''
 
+[palettes.graphite]
+jade = '#8ED0C0'
+sky = '#B2C9DA'
+gold = '#E6BE84'
+peach = '#E2AF87'
+leaf = '#B2CE93'
+coral = '#F19A92'
+muted = '#9DAAA3'
+
 [character]
-success_symbol = '[❯](#bb9af7)'
-error_symbol = '[❯](#f7768e)'
-vimcmd_symbol = '[❮](#9ece6a)'
+success_symbol = '[❯](jade)'
+error_symbol = '[❯](coral)'
+vimcmd_symbol = '[❮](leaf)'
 
 [directory]
 format = '[$path]($style)[$read_only]($read_only_style) '
-style = '#7aa2f7'
+style = 'jade'
 read_only = ' ro'
-read_only_style = '#f7768e'
+read_only_style = 'coral'
 truncation_length = 0
 truncate_to_repo = false
 
 [git_branch]
-format = '[$branch(:$remote_branch)]($style) '
-style = '#8892b0'
+format = '[⎇ $branch(:$remote_branch)]($style) '
+style = 'sky'
 only_attached = true
 
 [git_commit]
 format = '[$hash]($style) '
-style = '#8892b0'
+style = 'sky'
 only_detached = true
 
 [git_state]
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
-style = '#e0af68'
+style = 'gold'
 
 [git_status]
-format = '([$all_status$ahead_behind]($style))'
-style = '#e0af68'
+format = '([$all_status]($style))([$ahead_behind](sky))'
+style = 'gold'
 conflicted = '=${count} '
 ahead = '↑${count} '
 behind = '↓${count} '
@@ -60,8 +69,8 @@ renamed = 'r${count} '
 deleted = 'x${count} '
 
 [python]
-format = '[$virtualenv]($style) '
-style = '#9ece6a'
+format = '([\($virtualenv\)]($style) )'
+style = 'leaf'
 detect_extensions = []
 detect_files = []
 detect_folders = []
@@ -70,16 +79,16 @@ detect_env_vars = ['VIRTUAL_ENV']
 [status]
 disabled = false
 format = '[exit $status]($style) '
-style = '#f7768e'
+style = 'coral'
 
 [username]
-format = '[$user]($style) '
-style_user = '#8892b0'
-style_root = '#f7768e'
+format = '[$user]($style)'
+style_user = 'peach'
+style_root = 'coral'
 show_always = false
 
 [hostname]
-format = '[$hostname]($style) '
-style = '#8892b0'
+format = '[@$hostname]($style)'
+style = 'peach'
 ssh_only = true
 ssh_symbol = ''

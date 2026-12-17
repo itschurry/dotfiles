@@ -1,13 +1,16 @@
 # Starship
 
-[Pure 프리셋](https://starship.rs/presets/pure-preset)을 바탕으로 TokyoNight 색상을 적용한 두 줄 프롬프트입니다. `starship/starship.toml`에서 관리합니다.
+[Neovim의 먹색과 옥빛 테마](../nvim/colors/graphite.lua)에 맞춘 두 줄 프롬프트입니다. 첫 줄에는 작업 환경을, 둘째 줄에는 직전 명령의 실패 여부와 입력 기호를 표시합니다. 색상은 [starship.toml](starship.toml)의 `[palettes.graphite]`에서 관리합니다.
 
 ```text
-~/workspace/project main !2 ?1 .venv
-❯
+~/dotfiles ⎇ main
+❯ git status
 
-~/workspace/project main $2 !1 .venv exit 127
-❯
+~/workspace/amr_ws/src ⎇ feat/odom !2 +1 ?1 ↑1
+❯ git diff
+
+user@gpu-server ~/workspace/vision ⎇ main (.venv)
+exit 127 ❯
 ```
 
 ## 설치와 실행
@@ -41,9 +44,10 @@ eval "$(starship init zsh)"
 
 ## 주요 설정
 
-- 첫 줄에 SSH 접속 정보, 전체 경로, Git 상태, 활성 Python 가상환경을 표시합니다. 읽기 전용 경로에는 `ro`를 붙입니다.
-- 브랜치에 연결된 상태에서는 브랜치 이름을, detached HEAD에서는 짧은 커밋 해시를 표시합니다. 병합이나 리베이스 중에는 진행 상태도 표시합니다.
-- Git 변경 개수는 `!` 수정, `?` 미추적, `+` 스테이징, `r` 이름 변경, `x` 삭제, `=` 충돌, `$` stash로 표시합니다. 원격과의 차이는 `↑`와 `↓`로 표시합니다.
-- 직전 명령이 실패하면 첫 줄 끝에 `exit 127`처럼 종료 코드를 표시하고 둘째 줄의 입력 기호를 빨간색으로 표시합니다.
+- 전체 경로와 입력 기호 `❯`는 옥빛입니다. 읽기 전용 경로에는 `ro`를 붙입니다.
+- SSH 접속 시 `사용자@호스트`를 표시합니다. 활성 Python 가상환경은 `(.venv)`처럼 괄호로 감쌉니다.
+- 브랜치 이름 앞에는 `⎇`를 붙이고 detached HEAD에서는 짧은 커밋 해시를 표시합니다. 병합이나 리베이스 중에는 진행 상태도 표시합니다.
+- Git 변경 개수는 금색으로 표시합니다. `!` 수정, `?` 미추적, `+` 스테이징, `r` 이름 변경, `x` 삭제, `=` 충돌, `$` stash입니다. 원격과의 차이는 브랜치와 같은 하늘색으로 `↑`와 `↓`를 표시합니다.
+- 직전 명령이 실패하면 둘째 줄에서 종료 코드와 입력 기호를 `exit 127 ❯`처럼 산호색으로 표시합니다.
 - 명령 실행 시간과 오른쪽 프롬프트는 표시하지 않습니다. 여러 줄 명령을 입력하는 중에는 `..`을 표시합니다.
 - Bash에서 `../blesh/blerc`를 사용하면 같은 경로의 이전 프롬프트를 `>`로 줄여 표시합니다.

@@ -113,7 +113,7 @@ wezterm
 - `~/.blerc`: `~/dotfiles/blesh/blerc`으로 연결
 - `~/.config/ghostty/config`: `~/dotfiles/ghostty/config`으로 연결
 - `%USERPROFILE%\.wezterm.lua`: `wezterm/wezterm.lua`로 연결
-- [Starship](starship/README.md)은 전체 경로, 가상환경, Git 변경 개수와 detached HEAD 해시를 표시합니다. 명령이 실패하면 종료 코드를 표시합니다.
+- [Starship](starship/README.md)은 Neovim의 옥빛 강조색을 사용합니다. 첫 줄에 전체 경로, Git 상태와 가상환경을 표시하고, 명령이 실패하면 둘째 줄 입력 기호 앞에 종료 코드를 표시합니다.
 - ble.sh 세부 설정: `blesh/README.md`
 - Bash 입력 개선: 문법 하이라이트, 히스토리 자동제안, 수동 자동완성 메뉴, prefix/substring 히스토리 검색
 - [Ghostty](ghostty/README.md)는 TokyoNight Night, Maple Mono NF Light 14pt, 셀 높이 +30%를 사용합니다. 30초 이상 걸린 명령이 비활성 터미널에서 끝나면 알림을 표시합니다.
