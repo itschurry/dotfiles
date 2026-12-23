@@ -19,13 +19,13 @@
       "fontInc": "Ctrl+=",
       "fontReset": "Ctrl+0",
       "localShell": "Ctrl+Shift+L",
-      "newTab": "Ctrl+Shift+T",
-      "nextTab": "Ctrl+PageDown",
+      "newTab": "Ctrl+T",
+      "nextTab": "Ctrl+]",
       "palette": "Ctrl+Shift+P",
-      "prevTab": "Ctrl+PageUp",
+      "prevTab": "Ctrl+[",
       "settings": "Ctrl+,",
       "splitDown": "Ctrl+Shift+S",
-      "splitEqualize": "Ctrl+E",
+      "splitEqualize": "Ctrl+Shift++",
       "splitNavChord": "Ctrl+G",
       "splitResizeDown": "Ctrl+Shift+J",
       "splitResizeLeft": "Ctrl+Shift+H",
@@ -35,8 +35,8 @@
       "splitZoom": "Ctrl+Enter",
       "tabSearch": "Ctrl+Shift+O",
       "tmuxDrawer": "Ctrl+Shift+B",
-      "toggleInspector": "Ctrl+Alt+B",
-      "toggleSidebar": "Ctrl+Shift+B"
+      "toggleInspector": "Ctrl+Shift+E",
+      "toggleSidebar": "Ctrl+E"
     }
   },
   "panelSizes": {
@@ -44,7 +44,8 @@
     "hubRail": 263,
     "inspectorOpen": true,
     "sftpSplitPct": 50,
-    "sidebarOpen": true
+    "sidebarOpen": true,
+    "terminalInspectorOpen": false
   },
   "schema_version": 1,
   "settings": {
@@ -68,13 +69,13 @@
       "fontInc": "Ctrl+=",
       "fontReset": "Ctrl+0",
       "localShell": "Ctrl+Shift+L",
-      "newTab": "Ctrl+Shift+T",
-      "nextTab": "Ctrl+PageDown",
+      "newTab": "Ctrl+T",
+      "nextTab": "Ctrl+]",
       "palette": "Ctrl+Shift+P",
-      "prevTab": "Ctrl+PageUp",
+      "prevTab": "Ctrl+[",
       "settings": "Ctrl+,",
       "splitDown": "Ctrl+Shift+S",
-      "splitEqualize": "Ctrl+E",
+      "splitEqualize": "Ctrl+Shift++",
       "splitNavChord": "Ctrl+G",
       "splitResizeDown": "Ctrl+Shift+J",
       "splitResizeLeft": "Ctrl+Shift+H",
@@ -84,8 +85,8 @@
       "splitZoom": "Ctrl+Enter",
       "tabSearch": "Ctrl+Shift+O",
       "tmuxDrawer": "Ctrl+Shift+B",
-      "toggleInspector": "Ctrl+Alt+B",
-      "toggleSidebar": "Ctrl+Shift+B"
+      "toggleInspector": "Ctrl+Shift+E",
+      "toggleSidebar": "Ctrl+E"
     },
     "sshConfigVim": true,
     "theme": "nvim-graphite",
