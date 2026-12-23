@@ -12,10 +12,39 @@
     ],
     "unhidden": []
   },
+  "keymaps": {
+    "pc": {
+      "closeTab": "Ctrl+Shift+D",
+      "fontDec": "Ctrl+-",
+      "fontInc": "Ctrl+=",
+      "fontReset": "Ctrl+0",
+      "localShell": "Ctrl+Shift+L",
+      "newTab": "Ctrl+Shift+T",
+      "nextTab": "Ctrl+PageDown",
+      "palette": "Ctrl+Shift+P",
+      "prevTab": "Ctrl+PageUp",
+      "settings": "Ctrl+,",
+      "splitDown": "Ctrl+Shift+S",
+      "splitEqualize": "Ctrl+E",
+      "splitNavChord": "Ctrl+G",
+      "splitResizeDown": "Ctrl+Shift+J",
+      "splitResizeLeft": "Ctrl+Shift+H",
+      "splitResizeRight": "Ctrl+Shift+L",
+      "splitResizeUp": "Ctrl+Shift+K",
+      "splitRight": "Ctrl+Shift+V",
+      "splitZoom": "Ctrl+Enter",
+      "tabSearch": "Ctrl+Shift+O",
+      "tmuxDrawer": "Ctrl+Shift+B",
+      "toggleInspector": "Ctrl+Alt+B",
+      "toggleSidebar": "Ctrl+Shift+B"
+    }
+  },
   "panelSizes": {
     "hubInspector": 471,
     "hubRail": 263,
-    "sftpSplitPct": 50
+    "inspectorOpen": true,
+    "sftpSplitPct": 50,
+    "sidebarOpen": true
   },
   "schema_version": 1,
   "settings": {
@@ -28,6 +57,7 @@
     "fontSize": 14.5,
     "fontWeight": 300,
     "glassBlur": 48,
+    "keymap": "pc",
     "lineHeight": 1.3,
     "opacity": 0.8,
     "rightClickClipboard": true,
@@ -38,10 +68,10 @@
       "fontInc": "Ctrl+=",
       "fontReset": "Ctrl+0",
       "localShell": "Ctrl+Shift+L",
-      "newTab": "Ctrl+T",
-      "nextTab": "Ctrl+]",
+      "newTab": "Ctrl+Shift+T",
+      "nextTab": "Ctrl+PageDown",
       "palette": "Ctrl+Shift+P",
-      "prevTab": "Ctrl+[",
+      "prevTab": "Ctrl+PageUp",
       "settings": "Ctrl+,",
       "splitDown": "Ctrl+Shift+S",
       "splitEqualize": "Ctrl+E",
@@ -52,8 +82,10 @@
       "splitResizeUp": "Ctrl+Shift+K",
       "splitRight": "Ctrl+Shift+V",
       "splitZoom": "Ctrl+Enter",
-      "tabSearch": "Ctrl+Shift+W",
-      "tmuxDrawer": "Ctrl+Shift+B"
+      "tabSearch": "Ctrl+Shift+O",
+      "tmuxDrawer": "Ctrl+Shift+B",
+      "toggleInspector": "Ctrl+Alt+B",
+      "toggleSidebar": "Ctrl+Shift+B"
     },
     "sshConfigVim": true,
     "theme": "nvim-graphite",
