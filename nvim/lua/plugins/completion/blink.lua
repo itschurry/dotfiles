@@ -37,7 +37,7 @@ require("blink.cmp").setup({
     },
   },
   fuzzy = {
-    implementation = "rust",
+    implementation = "prefer_rust",
   },
 })
 
