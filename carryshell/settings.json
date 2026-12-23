@@ -1,0 +1,61 @@
+{
+  "hostPrefs": {
+    "collapsed": [],
+    "groups": {
+      "catcheye-hss-0001": "hss",
+      "catcheye-hss-0002": "hss",
+      "catcheye-hss-0003": "hss",
+      "catcheye-inspect-0000": "inspect"
+    },
+    "hidden": [
+      "jin"
+    ],
+    "unhidden": []
+  },
+  "panelSizes": {
+    "hubInspector": 471,
+    "hubRail": 263,
+    "sftpSplitPct": 50
+  },
+  "schema_version": 1,
+  "settings": {
+    "copyOnSelect": true,
+    "cursorBlink": true,
+    "cursorStyle": "block",
+    "fontFamily": "\"Maple Mono NF\", \"Maple Mono\", \"D2Coding\", ui-monospace, monospace",
+    "fontSize": 14.5,
+    "fontWeight": 300,
+    "glassBlur": 48,
+    "lineHeight": 1.3,
+    "opacity": 0.8,
+    "rightClickClipboard": true,
+    "shortcuts": {
+      "closeTab": "Ctrl+Shift+D",
+      "fontDec": "Ctrl+-",
+      "fontInc": "Ctrl+=",
+      "fontReset": "Ctrl+0",
+      "localShell": "Ctrl+Shift+L",
+      "newTab": "Ctrl+T",
+      "nextTab": "Ctrl+]",
+      "palette": "Ctrl+Shift+K",
+      "prevTab": "Ctrl+[",
+      "settings": "Ctrl+,",
+      "splitDown": "Ctrl+Shift+S",
+      "splitEqualize": "Ctrl+E",
+      "splitNavChord": "Ctrl+G",
+      "splitResizeDown": "Ctrl+Shift+J",
+      "splitResizeLeft": "Ctrl+Shift+H",
+      "splitResizeRight": "Ctrl+Shift+L",
+      "splitResizeUp": "Ctrl+Shift+K",
+      "splitRight": "Ctrl+Shift+V",
+      "splitZoom": "Ctrl+Enter",
+      "tabSearch": "Ctrl+Shift+W",
+      "tmuxDrawer": "Ctrl+Shift+B"
+    },
+    "sshConfigVim": true,
+    "theme": "nvim-graphite",
+    "uiFontFamily": "\"Noto Sans KR\", -apple-system, BlinkMacSystemFont, \"Malgun Gothic\", sans-serif",
+    "uiFontSize": 15,
+    "vibrancy": true
+  }
+}
