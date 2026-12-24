@@ -30,7 +30,9 @@ vim.api.nvim_create_autocmd("QuitPre", {
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = editing_group,
   callback = function()
-    vim.hl.on_yank({ higroup = "IncSearch", timeout = 150 })
+    -- hl_op은 0.13부터 제공한다. 0.12에서는 기존 on_yank를 사용한다.
+    local highlight = vim.hl.hl_op or vim.hl.on_yank
+    highlight({ higroup = "IncSearch", timeout = 150 })
   end,
 })
 
