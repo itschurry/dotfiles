@@ -1,13 +1,13 @@
 vim.cmd("packadd blink.cmp")
 vim.cmd("packadd nvim-autopairs")
 
-require("plugins.completion.luasnip")
+require("plugins.completion.snippets")
 
 require("blink.cmp").setup({
   keymap = {
     preset = "enter",
     ["<C-s>"] = {}, -- Ctrl+s는 저장, 완성창은 Ctrl+Space
-    ["<C-k>"] = {}, -- LuaSnip의 다음 항목 이동 유지
+    ["<C-k>"] = {}, -- 스니펫 확장과 다음 위치 이동에 사용
     ["<Tab>"] = { "select_next", "fallback" },
     ["<S-Tab>"] = { "select_prev", "fallback" },
     ["<Up>"] = {},
@@ -15,7 +15,6 @@ require("blink.cmp").setup({
     ["<C-n>"] = { "select_next" },
     ["<C-p>"] = { "select_prev" },
   },
-  snippets = { preset = "luasnip" },
   sources = {
     default = { "lsp", "path", "snippets", "buffer" },
   },

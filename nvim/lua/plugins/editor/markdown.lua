@@ -18,6 +18,7 @@ vim.api.nvim_create_autocmd("FileType", {
     setup()
     vim.opt_local.relativenumber = false
     vim.keymap.set("n", "<leader>mr", function()
+      require("plugins.ui").zen()
       require("zen-mode").toggle({
         window = {
           width = 120,

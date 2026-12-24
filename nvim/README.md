@@ -180,7 +180,7 @@ lua/plugins/editor/rest.lua REST API 요청 실행
 lua/plugins/completion/   자동완성, 스니펫
 lua/plugins/language/     LSP, Flutter
 lua/plugins/navigation/   Telescope 탐색
-lua/theme/                colorscheme 설정
+snippets/                 파일 형식별 스니펫(JSON)
 lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 ```
 
@@ -209,7 +209,8 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 - Treesitter 로딩: 파일 시작처럼 `FileType` 이벤트 뒤에 Treesitter 설정이 로드돼도 현재 버퍼에 바로 적용합니다.
 - Treesitter 설치: `:TSInstallConfigured`는 parser와 query를 같이 맞추기 위해 설정된 언어를 강제 재설치합니다.
 - Shell Treesitter: `sh`, `zsh` filetype은 `bash` parser로 처리합니다.
-- LSP: `mason.nvim`, `mason-lspconfig.nvim`, Neovim LSP API
+- LSP: `mason.nvim`, `nvim-lspconfig`, Neovim LSP API
+  - Mason은 빠진 서버가 있거나 `:Mason` 계열 명령을 실행할 때만 로드합니다.
   - 활성 서버: `clangd`, `pyright`, `dockerls`, `jsonls`, `yamlls`, `lua_ls`, `bashls`
   - `clangd` compile database 위치는 프로젝트별 `.clangd` 설정을 따릅니다.
   - Flutter를 포함한 모든 서버에 동일한 탐색/문서/이름 변경 키맵 적용.
@@ -217,7 +218,8 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
 - Flutter: `flutter-tools.nvim`
   - `dartls`는 `flutter-tools.nvim`이 관리합니다.
   - Flutter SDK는 `flutter` 명령이 PATH에 있는 머신에서만 로드합니다.
-- 자동완성: `blink.cmp` v1.10.2, `LuaSnip`
+- 자동완성: `blink.cmp` v1.10.2, Neovim 내장 스니펫(`vim.snippet`)
+  - 스니펫은 `snippets/<filetype>.json`에 추가하십시오.
   - 첫 후보 자동 선택과 선택 중 코드 삽입을 끄고, 직접 선택 후 Enter로 확정.
   - 완성창은 최대 10줄, 종류 아이콘·이름·출처 표시. 선택한 후보 문서는 250ms 후 자동 표시.
   - 완성/문서/진단 팝업은 둥근 테두리, 알림은 이동 애니메이션 없이 표시.
@@ -402,8 +404,8 @@ Leader 키는 `,`입니다. [기능별 접두사](KEYMAP.md#기능별-접두사)
 | Insert | `<C-e>` | completion 취소 |
 | Insert | `<Tab>` (완성창 닫힘) | 일반 들여쓰기 |
 | Insert | 위/아래 방향키 | 기본 커서 이동 |
-| Insert/Select | `<C-K>` | LuaSnip expand 또는 다음 jump |
-| Insert/Select | `<C-J>` | LuaSnip 이전 jump |
+| Insert/Select | `<C-K>` | 스니펫 확장 또는 다음 위치로 이동 |
+| Insert/Select | `<C-J>` | 스니펫 이전 위치로 이동 |
 
 ### 빌드/Rsync/터미널
 

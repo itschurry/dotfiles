@@ -352,7 +352,7 @@ LSP 매핑이 없는 일반 버퍼에서 `gi`는 마지막 입력 위치로 돌�
 
 ### 자동 완성과 스니펫
 
-[blink.cmp 설정](lua/plugins/completion/blink.lua)은 편집 중 첫 후보를 자동 선택하지 않습니다. 후보를 선택하면 약 250ms 후 문서가 표시됩니다. 스니펫 이동 키는 [LuaSnip 설정](lua/plugins/completion/luasnip.lua)에서 지정합니다.
+[blink.cmp 설정](lua/plugins/completion/blink.lua)은 편집 중 첫 후보를 자동 선택하지 않습니다. 후보를 선택하면 약 250ms 후 문서가 표시됩니다. 스니펫 이동 키는 [스니펫 설정](lua/plugins/completion/snippets.lua)에서 지정합니다.
 
 | 상태 | 키 | 동작 |
 | --- | --- | --- |
@@ -434,7 +434,7 @@ LSP 매핑이 없는 일반 버퍼에서 `gi`는 마지막 입력 위치로 돌�
 
 ### 도구 설치와 업데이트
 
-[언어 서버 설정](lua/plugins/language/lsp.lua)에서 사용하는 Mason 창의 키입니다. `:Mason`으로 여십시오.
+[Mason 설정](lua/plugins/language/mason.lua)에서 사용하는 Mason 창의 키입니다. `:Mason`으로 여십시오.
 
 | 키 | 동작 |
 | --- | --- |
@@ -681,7 +681,7 @@ Python의 이동 키는 일반·시각·연산자 대기 모드에서, Vimscript
 | 입력 | `Ctrl+y` / `Ctrl+e` | 위 / 아래 줄의 같은 열에 있는 문자를 넣습니다. |
 | 입력 | `Ctrl+g` → `u` / `U` | 실행 취소 단위 분리 / 다음 커서 이동을 같은 실행 취소 단위로 유지합니다. |
 | 입력 | `Ctrl+g` → `j` / `k` | 입력 시작 열을 기준으로 아래 / 위 줄로 이동합니다. |
-| 입력·선택 | `Tab` / `Shift+Tab` | Neovim 내장 스니펫이 활성화되어 있으면 다음 / 이전 위치로 이동합니다. 이 설정의 LuaSnip 이동은 `Ctrl+k` / `Ctrl+j`입니다. |
+| 입력·선택 | `Tab` / `Shift+Tab` | Neovim 내장 스니펫이 활성화되어 있으면 다음 / 이전 위치로 이동합니다. `Ctrl+k` / `Ctrl+j`로도 이동할 수 있습니다. |
 | 입력 | `Ctrl+x` → `Ctrl+f` / `Ctrl+l` / `Ctrl+o` | 내장 파일명 / 한 줄 전체 / 옴니 완성을 시작합니다. |
 | 입력 | `Ctrl+x` → `Ctrl+n` / `Ctrl+p` / `Ctrl+]` | 내장 다음 / 이전 키워드 또는 태그 완성을 사용합니다. |
 | 입력 | `Ctrl+x` → `Ctrl+i` / `Ctrl+d` / `Ctrl+k` / `Ctrl+t` | 식별자 / 매크로 정의 / 사전 / 유의어 사전 완성을 사용합니다. |

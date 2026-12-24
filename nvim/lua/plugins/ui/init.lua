@@ -262,18 +262,28 @@ vim.api.nvim_create_user_command("UiEffectsEnable", function()
   M.ui_effects()
 end, { desc = "Enable noice.nvim and nvim-notify" })
 
-vim.cmd("packadd twilight.nvim")
-vim.cmd("packadd zen-mode.nvim")
-require("twilight").setup()
-require("zen-mode").setup {
-  window = {
-    width = 80,
-    options = {
-      number = false,
-      relativenumber = false,
+M.zen = once(function()
+  -- packadd가 같은 이름의 실제 명령으로 아래 임시 명령을 덮어쓴다.
+  vim.cmd("packadd twilight.nvim")
+  vim.cmd("packadd zen-mode.nvim")
+  require("twilight").setup()
+  require("zen-mode").setup {
+    window = {
+      width = 80,
+      options = {
+        number = false,
+        relativenumber = false,
+      },
     },
-  },
-}
+  }
+end)
+
+for _, name in ipairs({ "ZenMode", "Twilight", "TwilightEnable", "TwilightDisable" }) do
+  vim.api.nvim_create_user_command(name, function()
+    M.zen()
+    vim.cmd(name)
+  end, { desc = "zen-mode/twilight 로드 후 실행" })
+end
 
 vim.keymap.set("n", "<leader>gn", function()
   M.nvim_tree()

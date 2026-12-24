@@ -1,12 +1,14 @@
-vim.cmd("packadd mason.nvim")
-vim.cmd("packadd mason-lspconfig.nvim")
 vim.cmd("packadd nvim-lspconfig")
 
 -- mason은 "설치"만 맡기고, 설정/활성화는 core API로
-local mason = require("mason")
-local mlsp  = require("mason-lspconfig")
-mason.setup()
-mlsp.setup { ensure_installed = { "pyright", "dockerls", "jsonls", "yamlls", "lua_ls", "bashls" } }
+require("plugins.language.mason").ensure_installed({
+  pyright = "pyright",
+  dockerls = "dockerfile-language-server",
+  jsonls = "json-lsp",
+  yamlls = "yaml-language-server",
+  lua_ls = "lua-language-server",
+  bashls = "bash-language-server",
+})
 
 -- 코드 전체를 진단 문구로 채우지 않고 현재 줄의 오류/경고만 표시
 vim.diagnostic.config({

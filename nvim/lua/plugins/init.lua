@@ -14,12 +14,7 @@ local plugins = {
   { repo = "MunifTanjim/nui.nvim", name = "nui.nvim", opt = true }, -- noice.nvim 의 필수 종속성
   { repo = "nvim-neotest/nvim-nio", name = "nvim-nio", opt = true },
 
-  -- ☆ 테마 & UI
-  { repo = "catppuccin/nvim", name = "catppuccin", opt = true },
-  { repo = "folke/tokyonight.nvim", opt = true },
-  { repo = "projekt0n/github-nvim-theme", name = 'github-theme', opt = true },
-  { repo = "EdenEast/nightfox.nvim", name = "nightfox.nvim", opt = true },
-
+  -- ☆ UI
   { repo = "folke/which-key.nvim", opt = true },
   { repo = "folke/zen-mode.nvim", opt = true },
   { repo = "folke/twilight.nvim", opt = true },
@@ -44,9 +39,7 @@ local plugins = {
   -- ☆ LSP / 자동완성
   { repo = "neovim/nvim-lspconfig", opt = true },
   { repo = "williamboman/mason.nvim", opt = true },
-  { repo = "williamboman/mason-lspconfig.nvim", opt = true },
   { repo = "saghen/blink.cmp", tag = "v1.10.2", opt = true },
-  { repo = "L3MON4D3/LuaSnip", opt = true },
   { repo = "windwp/nvim-autopairs", opt = true },
   { repo = "stevearc/conform.nvim", opt = true },
   { repo = "nvim-flutter/flutter-tools.nvim", name = "flutter-tools.nvim", opt = true },
