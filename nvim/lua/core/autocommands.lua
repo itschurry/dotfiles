@@ -43,9 +43,9 @@ vim.api.nvim_create_autocmd("FileType", {
   group = editing_group,
   pattern = { "markdown", "text", "gitcommit" },
   callback = function()
-    vim.wo.wrap = true
-    vim.wo.linebreak = true
-    vim.wo.breakindent = true
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
   end,
 })
 

@@ -471,6 +471,7 @@ Leader 키는 `,`입니다. [기능별 접두사](KEYMAP.md#기능별-접두사)
 ## 프로젝트별 설정
 
 프로젝트 루트나 상위 디렉터리에 `.nvim.lua`가 있으면 시작할 때 실행합니다.
+처음 보거나 내용이 바뀐 파일은 실행하기 전에 확인 창을 표시합니다. `v`로 내용을 열고 `:trust`를 실행한 뒤 Neovim을 다시 시작하십시오.
 
 ```lua
 vim.g.rsync_config_path = vim.fn.getcwd() .. "/.nvim-rsync.lua"

@@ -12,7 +12,7 @@ map("n", "<leader>W", "<cmd>setlocal wrap!<CR>", { silent = true, desc = "자동
 map("n", "<leader>u", ":redo<CR>", { silent = true, desc = "다시 실행" })
 
 -- 클립보드
-map({ "n", "v" }, "<leader>y", '"+y', { silent = true, desc = "시스템 클립보드에 복사" })
+map({ "n", "x" }, "<leader>y", '"+y', { silent = true, desc = "시스템 클립보드에 복사" })
 map("n", "<leader>P", '"+p', { silent = true, desc = "시스템 클립보드에서 붙여넣기" })
 
 local function copy_file_path(with_line)
@@ -136,8 +136,8 @@ if not vim.g.vscode then
     require("plugins.navigation.telescope").find_files()
   end, { desc = "파일 검색", silent = true })
 end
-map("v", "<", "<gv", { desc = "선택 영역 내어쓰기", silent = true })
-map("v", ">", ">gv", { desc = "선택 영역 들여쓰기", silent = true })
+map("x", "<", "<gv", { desc = "선택 영역 내어쓰기", silent = true })
+map("x", ">", ">gv", { desc = "선택 영역 들여쓰기", silent = true })
 map("n", "<leader>q", "<cmd>confirm quit<CR>", { desc = "현재 창 닫기", silent = true })
 map("n", "<leader>gf", "gf", { desc = "커서 아래 파일로 이동" })
 

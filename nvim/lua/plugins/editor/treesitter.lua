@@ -48,7 +48,10 @@ local function start_treesitter(buf)
     return
   end
 
-  vim.treesitter.start(buf, language)
+  -- 파서가 없으면 기본 구문 강조를 쓰고 나머지 설정 로드를 계속한다.
+  if not pcall(vim.treesitter.start, buf, language) then
+    return
+  end
   vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 end
 
