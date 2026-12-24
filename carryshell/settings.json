@@ -15,6 +15,7 @@
   "keymaps": {
     "pc": {
       "closeTab": "Ctrl+Shift+D",
+      "focusInspector": "Ctrl+Shift+I",
       "fontDec": "Ctrl+-",
       "fontInc": "Ctrl+=",
       "fontReset": "Ctrl+0",
@@ -35,8 +36,8 @@
       "splitZoom": "Alt+Enter",
       "tabSearch": "Ctrl+Shift+O",
       "tmuxDrawer": "Ctrl+Shift+B",
-      "toggleInspector": "Ctrl+Shift+E",
-      "toggleSidebar": "Ctrl+E"
+      "toggleInspector": "Ctrl+Shift+B",
+      "toggleSidebar": "Ctrl+B"
     }
   },
   "panelSizes": {
@@ -45,7 +46,7 @@
     "inspectorOpen": true,
     "sftpSplitPct": 50,
     "sidebarOpen": true,
-    "terminalInspectorOpen": false
+    "terminalInspectorOpen": true
   },
   "schema_version": 1,
   "settings": {
@@ -65,6 +66,7 @@
     "scrollback": 10000,
     "shortcuts": {
       "closeTab": "Ctrl+Shift+D",
+      "focusInspector": "Ctrl+Shift+I",
       "fontDec": "Ctrl+-",
       "fontInc": "Ctrl+=",
       "fontReset": "Ctrl+0",
@@ -85,8 +87,8 @@
       "splitZoom": "Alt+Enter",
       "tabSearch": "Ctrl+Shift+O",
       "tmuxDrawer": "Ctrl+Shift+B",
-      "toggleInspector": "Ctrl+Shift+E",
-      "toggleSidebar": "Ctrl+E"
+      "toggleInspector": "Ctrl+Shift+B",
+      "toggleSidebar": "Ctrl+B"
     },
     "sshConfigVim": true,
     "theme": "nvim-graphite",
