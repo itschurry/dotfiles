@@ -1,6 +1,5 @@
-vim.opt.runtimepath:prepend(
-  vim.fn.stdpath("data") .. "/site/pack/plugins/opt/nvim-treesitter/runtime"
-)
+-- 설치한 parser의 query는 site/queries에서 읽는다. 플러그인의 runtime을 앞에 추가하면
+-- Neovim 내장 parser에 버전이 다른 query가 적용되어 오류가 난다.
 vim.cmd("packadd nvim-treesitter")
 
 local treesitter = require("nvim-treesitter")

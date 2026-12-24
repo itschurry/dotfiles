@@ -205,7 +205,7 @@ lua/utils/                버퍼 닫기, 빌드, rsync, 터미널 유틸
   - 파일 시작: 테마를 먼저 적용하고 LSP/자동완성/Markdown은 즉시 로드, UI/탐색/indent는 지연 로드합니다.
 - 플러그인 배치: 자동 로드가 필요한 최소 플러그인만 `start`에 두고, 테마/LSP/완성/UI/탐색 플러그인은 `opt`에 둔 뒤 설정 파일에서 `packadd`로 로드합니다.
 - Lua Treesitter parser: Neovim 번들 parser를 우선 사용합니다. `nvim-treesitter` 안의 오래된 prebuilt parser가 런타임 query와 충돌하는 걸 막기 위해서입니다.
-- Treesitter query 경로: `opt/nvim-treesitter/runtime`을 `runtimepath` 앞에 추가해 설치된 parser가 언어별 highlight query를 찾게 합니다.
+- Treesitter query 경로: 설치한 parser는 `site/queries`의 query를, Neovim 내장 parser는 내장 query를 사용합니다. `opt/nvim-treesitter/runtime`을 `runtimepath`에 추가하면 내장 parser와 query 버전이 어긋날 수 있습니다.
 - Treesitter 로딩: 파일 시작처럼 `FileType` 이벤트 뒤에 Treesitter 설정이 로드돼도 현재 버퍼에 바로 적용합니다.
 - Treesitter 설치: `:TSInstallConfigured`는 parser와 query를 같이 맞추기 위해 설정된 언어를 강제 재설치합니다.
 - Shell Treesitter: `sh`, `zsh` filetype은 `bash` parser로 처리합니다.
